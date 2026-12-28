@@ -315,7 +315,7 @@ export function StorePage({ kind }: { kind: PageKind }) {
               </Link>
               <a
                 href={getWhatsAppChatUrl(
-                  data.settings.whatsappNumber || "+0201016264326",
+                  data.settings.whatsappNumber || "+201016264326",
                   isAr ? "مرحباً، أود الاستفسار عن منتج نيو سيترس" : "Hello, I would like to inquire about NEW CETRiS",
                 )}
                 target="_blank"
@@ -466,7 +466,7 @@ export function StorePage({ kind }: { kind: PageKind }) {
                   {isAr ? "محادثة واتساب المباشرة" : "Direct WhatsApp Chat"}
                 </span>
                 <h3 className="text-xl font-bold text-ink mt-0.5 dir-ltr text-left">
-                  +0201016264326
+                  +201016264326
                 </h3>
                 <p className="text-xs text-muted mt-1">
                   {isAr
@@ -477,7 +477,7 @@ export function StorePage({ kind }: { kind: PageKind }) {
             </div>
             <a
               href={getWhatsAppChatUrl(
-                data.settings.whatsappNumber || "+0201016264326",
+                data.settings.whatsappNumber || "+201016264326",
                 isAr ? "مرحباً، أود الاستفسار عن منتج نيو سيترس" : "Hello, I would like to inquire about NEW CETRiS",
               )}
               target="_blank"
@@ -603,7 +603,7 @@ export function StorePage({ kind }: { kind: PageKind }) {
               <a
                 className="button button-primary inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl text-xs sm:text-sm font-bold shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md bg-[#25D366] hover:bg-[#20ba5a] border-0"
                 href={getWhatsAppChatUrl(
-                  data.settings.whatsappNumber || "+0201016264326",
+                  data.settings.whatsappNumber || "+201016264326",
                   isAr ? `مرحباً، أود طلب عبوة ${data.product.arabicName}` : `Hello, I would like to order ${data.product.name}`,
                 )}
                 target="_blank"

@@ -12,4 +12,4 @@ Routes: `/`, `/product`, `/uses`, `/how-to-use`, `/offers`, `/faq`, `/contact`, 
 
 Typed seed data lives in `src/features/product/data/product.seed.ts`; bilingual content dictionaries are split into `src/features/i18n/data/ar/` and `src/features/i18n/data/en/`. Browser persistence is accessed through `src/lib/repositories/demo-data.ts` and `DemoProvider`. Admin changes can be cleared with **Reset demo data**.
 
-Product photos, WhatsApp E.164 confirmation, and the verified Google business/review destination are owner follow-ups. See the root `docs/` folder for details.
+Product photography and the verified Google business/review destination are owner follow-ups. See the root `docs/` folder for details.

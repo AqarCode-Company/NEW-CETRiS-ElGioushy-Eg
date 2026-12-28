@@ -36,7 +36,7 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
     getVerifiedWhatsAppUrl(
       data.settings.whatsappNumber,
       data.settings.whatsappNumberNeedsVerification,
-    ) || getWhatsAppChatUrl(data.settings.whatsappNumber || "+0201016264326");
+    ) || getWhatsAppChatUrl(data.settings.whatsappNumber || "+201016264326");
 
   if (pathname.startsWith("/admin")) return <div dir="ltr" lang="en">{children}</div>;
 
@@ -321,7 +321,7 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
       </footer>
 
       {/* Interactive WhatsApp Floating Chat Widget */}
-      <WhatsAppChat number={data.settings.whatsappNumber || "+0201016264326"} locale={locale} />
+      <WhatsAppChat number={data.settings.whatsappNumber || "+201016264326"} locale={locale} />
     </div>
   );
 }

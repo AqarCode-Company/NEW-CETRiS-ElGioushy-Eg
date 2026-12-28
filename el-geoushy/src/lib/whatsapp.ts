@@ -23,13 +23,13 @@ export function formatWhatsAppNumber(rawNumber: string): string {
 
 /**
  * Generates an active, direct WhatsApp chat URL for the provided number.
- * Defaults to the official El-Gioushy number: +0201016264326 (wa.me/201016264326).
+ * Defaults to the official El-Gioushy number: +201016264326 (wa.me/201016264326).
  */
 export function getWhatsAppChatUrl(
-  rawNumber: string = "+0201016264326",
+  rawNumber: string = "+201016264326",
   message?: string,
 ): string {
-  const formatted = formatWhatsAppNumber(rawNumber || "+0201016264326");
+  const formatted = formatWhatsAppNumber(rawNumber || "+201016264326");
   const base = `https://wa.me/${formatted}`;
   if (message) {
     return `${base}?text=${encodeURIComponent(message)}`;

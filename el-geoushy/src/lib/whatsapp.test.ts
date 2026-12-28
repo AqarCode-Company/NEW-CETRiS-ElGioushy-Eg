@@ -9,7 +9,7 @@ describe("getVerifiedWhatsAppUrl", () => {
   it("does not generate a link while the number needs verification", () => {
     expect(getVerifiedWhatsAppUrl("+12025550123", true)).toBeNull();
   });
-  it("rejects the owner-provided unconfirmed number", () => {
+  it("rejects a number that is not valid E.164", () => {
     expect(getVerifiedWhatsAppUrl("+0201016264326", false)).toBeNull();
   });
   it("creates a link only for a verified international number", () => {

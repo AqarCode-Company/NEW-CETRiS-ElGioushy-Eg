@@ -120,13 +120,13 @@ export const demoSeed: DemoData = {
     },
   ],
   settings: {
-    whatsappNumber: "+0201016264326",
-    whatsappNumberNeedsVerification: true,
+    whatsappNumber: "+201016264326",
+    whatsappNumberNeedsVerification: false,
     facebook: "https://www.facebook.com/CETRiS1.ElGioushy/",
     tiktok: "https://www.tiktok.com/@ahmedelgioushy6",
     pinterest: "https://www.pinterest.com/ahmedsoliman861996/",
     x: "https://x.com/AhmedSolimdg",
-    instagram: "",
+    instagram: "https://www.instagram.com/new_cetris/",
     website: "https://el-geoushy-cleaning.vercel.app/",
     googleMapsListingUrl:
       "https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D8%AC%D9%8A%D9%88%D8%B4%D9%8A+%D9%84%D9%84%D9%85%D9%86%D8%B8%D9%81%D8%A7%D8%AA+%D8%A7%D9%84%D8%B5%D9%86%D8%A7%D8%B9%D9%8A%D8%A9+%D8%B2%D9%81%D8%AA%D9%89+%D8%A7%D9%84%D8%BA%D8%B1%D8%A8%D9%8A%D8%A9",

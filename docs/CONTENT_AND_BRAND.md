@@ -8,4 +8,4 @@ Four color appearances (white, yellow, purple, green) are represented as editabl
 
 Current offer demo data is two bottles for EGP 100. The site does not add a discount percentage, shipping cost, expiry, stock, ingredients, certifications, test results, health claims, or customer testimonials. The images under `el-geoushy/public/assets/social/` were published on the brand's Facebook page and are cropped only; they are listed in `src/features/product/data/social-media.ts`. Posts with unconfirmed claims are not used. Do not add generated or altered bottle artwork.
 
-The current WhatsApp text is kept exactly as provided: `+0201016264326`. It is unverified and does not generate a `wa.me` link. Confirm the number in E.164 format before enabling it. The primary known product Facebook page is prominent. Instagram is unknown and hidden until the owner supplies a URL.
+The WhatsApp number is `+201016264326`, confirmed by the owner on 2026-12-28. The primary known product Facebook page is prominent. Instagram is `https://www.instagram.com/new_cetris/`, confirmed by the owner on the same date.

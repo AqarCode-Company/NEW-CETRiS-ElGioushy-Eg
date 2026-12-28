@@ -19,7 +19,7 @@ Open <http://localhost:3000>. The frontend is Next.js App Router with TypeScript
 ## Demo content and owner follow-up
 
 - `/admin` edits sample data in this browser's `localStorage`; use **Reset demo data** to restore the seed.
-- WhatsApp number `+0201016264326` is kept verbatim and marked unverified. Confirm it in E.164 format before enabling WhatsApp ordering.
+- WhatsApp number `+201016264326` and Instagram `new_cetris` were confirmed by the owner on 2026-12-28.
 - The Google Maps actions use a business/location search URL because no verified listing URL or Place ID was supplied. Confirm the listing and use a verified direct review URL when available.
 - Four variant colors are provisional labels, not confirmed formulas or fragrances.
 - No real NEW CETRiS product photos are currently in the frontend assets. The website marks this as a placeholder; supply approved product and variant images before production.
