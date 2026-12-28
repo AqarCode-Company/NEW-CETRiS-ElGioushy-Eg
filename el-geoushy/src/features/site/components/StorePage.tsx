@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowUpLeft, Check, ChevronLeft, Clock3, Droplets, MessageCircle, Sparkles } from "lucide-react";
@@ -7,6 +8,7 @@ import { useDemo } from "./DemoProvider";
 import { MapSection } from "./MapSection";
 import { translate, translateHome, translatePages } from "@/features/i18n";
 import { getWhatsAppChatUrl } from "@/lib/whatsapp";
+import { galleryImages, heroImage, offerImage } from "@/features/product/data/social-media";
 import type { Locale, Localized, Variant } from "@/types/site";
 
 type PageKind = "home" | "product" | "uses" | "how-to-use" | "offers" | "faq" | "contact";
@@ -16,7 +18,7 @@ function ProductVisual({
   label,
   capacity,
   packageType,
-  imageSrc = "/assets/products/cetris-hero.png",
+  imageSrc = "/assets/products/cetris-orange.webp",
 }: {
   label: string;
   capacity: string;
@@ -180,6 +182,48 @@ function OfferBlock({ locale }: { locale: Locale }) {
   ) : null;
 }
 
+function SocialGallery({ locale }: { locale: Locale }) {
+  const { data } = useDemo();
+  const h = translateHome(locale);
+
+  return (
+    <section className="section wrap">
+      <div className="section-heading flex items-end justify-between gap-4 mb-8">
+        <div>
+          <span className="eyebrow text-xs font-bold text-primary uppercase tracking-wider block">
+            {h.galleryEyebrow}
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight mt-1">{h.galleryTitle}</h2>
+        </div>
+        {data.settings.facebook && (
+          <a
+            href={data.settings.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-link inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:gap-2.5 transition-all duration-200"
+          >
+            {h.galleryLink}
+            <ChevronLeft size={16} />
+          </a>
+        )}
+      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 lg:gap-6">
+        {galleryImages.map((image) => (
+          <Image
+            key={image.src}
+            src={image.src}
+            width={image.width}
+            height={image.height}
+            alt={text(image.alt, locale)}
+            sizes="(min-width: 640px) 33vw, 100vw"
+            className="w-full aspect-[4/5] object-cover rounded-2xl"
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function FaqPreview({ locale }: { locale: Locale }) {
   const { data } = useDemo();
   const c = translate(locale);
@@ -235,12 +279,14 @@ export function StorePage({ kind }: { kind: PageKind }) {
       name: "Variant 01",
       color: "#ff7a00",
       colorLabel: { ar: "برتقال", en: "Orange" },
-      imagePath: "/assets/products/cetris-orange.png",
+      imagePath: "/assets/products/cetris-orange.webp",
       altText: { ar: "", en: "" },
       visible: true,
       order: 1,
     },
   );
+
+  const [hasPickedVariant, setHasPickedVariant] = useState(false);
 
   if (kind === "home")
     return (
@@ -269,7 +315,7 @@ export function StorePage({ kind }: { kind: PageKind }) {
               </Link>
               <a
                 href={getWhatsAppChatUrl(
-                  data.settings.whatsappNumber || "+0201016264326",
+                  data.settings.whatsappNumber || "+201016264326",
                   isAr ? "مرحباً، أود الاستفسار عن منتج نيو سيترس" : "Hello, I would like to inquire about NEW CETRiS",
                 )}
                 target="_blank"
@@ -286,12 +332,24 @@ export function StorePage({ kind }: { kind: PageKind }) {
             </div>
           </div>
           <div className="lg:col-span-5 flex justify-center">
-            <ProductVisual
-              label="NEW CETRiS 1-Liter trigger spray bottle"
-              capacity={data.product.capacity}
-              packageType={data.product.packageType[locale]}
-              imageSrc={activeVariant?.imagePath || "/assets/products/cetris-hero.png"}
-            />
+            {hasPickedVariant ? (
+              <ProductVisual
+                label="NEW CETRiS 1-Liter trigger spray bottle"
+                capacity={data.product.capacity}
+                packageType={data.product.packageType[locale]}
+                imageSrc={activeVariant?.imagePath || "/assets/products/cetris-orange.webp"}
+              />
+            ) : (
+              <Image
+                src={heroImage.src}
+                width={heroImage.width}
+                height={heroImage.height}
+                alt={text(heroImage.alt, locale)}
+                sizes="(min-width: 1024px) 420px, 100vw"
+                priority
+                className="w-full max-w-[420px] rounded-2xl"
+              />
+            )}
           </div>
         </section>
 
@@ -328,7 +386,13 @@ export function StorePage({ kind }: { kind: PageKind }) {
               <ChevronLeft size={16} />
             </Link>
           </div>
-          <Variants selectedVariant={activeVariant} onSelect={setActiveVariant} />
+          <Variants
+            selectedVariant={hasPickedVariant ? activeVariant : undefined}
+            onSelect={(variant) => {
+              setActiveVariant(variant);
+              setHasPickedVariant(true);
+            }}
+          />
         </section>
 
         {/* Uses Section */}
@@ -368,6 +432,9 @@ export function StorePage({ kind }: { kind: PageKind }) {
           </div>
         </section>
 
+        {/* Images from the brand's Facebook page */}
+        <SocialGallery locale={locale} />
+
         {/* Special Offer Band */}
         <section className="wrap">
           <OfferBlock locale={locale} />
@@ -399,7 +466,7 @@ export function StorePage({ kind }: { kind: PageKind }) {
                   {isAr ? "محادثة واتساب المباشرة" : "Direct WhatsApp Chat"}
                 </span>
                 <h3 className="text-xl font-bold text-ink mt-0.5 dir-ltr text-left">
-                  +0201016264326
+                  +201016264326
                 </h3>
                 <p className="text-xs text-muted mt-1">
                   {isAr
@@ -410,7 +477,7 @@ export function StorePage({ kind }: { kind: PageKind }) {
             </div>
             <a
               href={getWhatsAppChatUrl(
-                data.settings.whatsappNumber || "+0201016264326",
+                data.settings.whatsappNumber || "+201016264326",
                 isAr ? "مرحباً، أود الاستفسار عن منتج نيو سيترس" : "Hello, I would like to inquire about NEW CETRiS",
               )}
               target="_blank"
@@ -482,6 +549,16 @@ export function StorePage({ kind }: { kind: PageKind }) {
       <PageIntro title={c.offer} eyebrow={p.offerEyebrow} intro={p.offerIntro}>
         <div className="wrap space-y-8 pb-28 sm:pb-36 lg:pb-40">
           <OfferBlock locale={locale} />
+          {data.offer.active && data.offer.quantity === 2 && data.offer.price === 100 && (
+            <Image
+              src={offerImage.src}
+              width={offerImage.width}
+              height={offerImage.height}
+              alt={text(offerImage.alt, locale)}
+              sizes="(min-width: 640px) 560px, 100vw"
+              className="w-full max-w-[560px] mx-auto rounded-2xl"
+            />
+          )}
           <div className="safety-note text-xs text-muted/90 p-4 rounded-2xl bg-surface-tint/60 flex items-center gap-2.5">
             <span className="w-2 h-2 rounded-full bg-accent shrink-0" />
             <span>{p.offerNote}</span>
@@ -503,7 +580,7 @@ export function StorePage({ kind }: { kind: PageKind }) {
               label="NEW CETRiS 1-Liter trigger spray bottle"
               capacity={data.product.capacity}
               packageType={data.product.packageType[locale]}
-              imageSrc={activeVariant?.imagePath || "/assets/products/cetris-hero.png"}
+              imageSrc={activeVariant?.imagePath || "/assets/products/cetris-orange.webp"}
             />
           </div>
           <div className="lg:col-span-6 space-y-5">
@@ -526,7 +603,7 @@ export function StorePage({ kind }: { kind: PageKind }) {
               <a
                 className="button button-primary inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl text-xs sm:text-sm font-bold shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md bg-[#25D366] hover:bg-[#20ba5a] border-0"
                 href={getWhatsAppChatUrl(
-                  data.settings.whatsappNumber || "+0201016264326",
+                  data.settings.whatsappNumber || "+201016264326",
                   isAr ? `مرحباً، أود طلب عبوة ${data.product.arabicName}` : `Hello, I would like to order ${data.product.name}`,
                 )}
                 target="_blank"

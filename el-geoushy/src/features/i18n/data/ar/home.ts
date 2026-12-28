@@ -5,6 +5,9 @@ export const home = {
   variantsTitle: "أربعة ألوان مبدئية",
   usesEyebrow: "مصمم للاستخدام اليومي",
   exploreUses: "استكشف الاستخدامات",
+  galleryEyebrow: "من صفحتنا",
+  galleryTitle: "نيو سيترس على فيسبوك",
+  galleryLink: "زيارة الصفحة",
   faqHeadline: "إجابات واضحة",
   offerDemoDescription: "عرض تجريبي قابل للتعديل من لوحة الإدارة.",
 } as const;

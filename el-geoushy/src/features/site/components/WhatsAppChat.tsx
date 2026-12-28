@@ -12,7 +12,7 @@ interface WhatsAppChatProps {
 }
 
 export function WhatsAppChat({
-  number = "+0201016264326",
+  number = "+201016264326",
   locale = "ar",
 }: WhatsAppChatProps) {
   const [isOpen, setIsOpen] = useState(false);
@@ -71,7 +71,7 @@ export function WhatsAppChat({
               </p>
               <div className="flex items-center justify-between text-[10px] text-muted pt-1">
                 <span className="font-mono text-primary font-bold dir-ltr">
-                  +0201016264326
+                  +201016264326
                 </span>
                 <span>{isAr ? "الآن" : "Just now"}</span>
               </div>

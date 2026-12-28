@@ -8,7 +8,7 @@ export const pages = {
   directionsIntro: "Usage steps shown from owner-provided materials.",
   offerEyebrow: "NEW CETRiS offer",
   offerIntro: "The offer below is editable demo data.",
-  offerNote: "No shipping terms or offer dates have been confirmed.",
+  offerNote: "Shipping is not included in the price. The offer has no confirmed end date.",
   productTitle: "NEW CETRiS multi-purpose cleaner",
   productEyebrow: "Product details",
   availableVariants: "Available variants",

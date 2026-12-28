@@ -17,9 +17,9 @@ describe("NEW CETRiS demo seed", () => {
       active: true,
     });
   });
-  it("keeps WhatsApp unverified and Instagram unset", () => {
-    expect(demoSeed.settings.whatsappNumber).toBe("+0201016264326");
-    expect(demoSeed.settings.whatsappNumberNeedsVerification).toBe(true);
-    expect(demoSeed.settings.instagram).toBe("");
+  it("uses the WhatsApp number and Instagram the owner confirmed", () => {
+    expect(demoSeed.settings.whatsappNumber).toBe("+201016264326");
+    expect(demoSeed.settings.whatsappNumberNeedsVerification).toBe(false);
+    expect(demoSeed.settings.instagram).toBe("https://www.instagram.com/new_cetris/");
   });
 });
