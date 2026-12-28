@@ -27,9 +27,9 @@ import type { DemoData, Localized } from "@/types/site";
 
 /* ── Shared Tailwind class constants (DRY form styling) ────────── */
 const INPUT_CX =
-  "w-full border border-[var(--border)] rounded-lg px-3 py-2 text-xs text-[var(--ink)] bg-[var(--surface)] transition-colors duration-200 focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--border-accent)] focus:outline-none";
+  "w-full border border-[var(--border-control)] rounded-lg px-3 py-2 text-xs text-[var(--ink)] bg-[var(--surface)] transition-colors duration-200 focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--border-accent)] focus:outline-none";
 const TEXTAREA_CX = `${INPUT_CX} min-h-[84px] resize-y`;
-const LABEL_CX = "text-[11px] font-bold text-[var(--ink-secondary)]";
+const LABEL_CX = "text-xs font-bold text-[var(--ink-secondary)]";
 
 /* ── Tab definitions ───────────────────────────────────────────── */
 type Tab =
@@ -90,7 +90,7 @@ function Field({
         className={INPUT_CX}
       />
       {hint && (
-        <small className="text-[10px] text-[var(--ink-hint)]">{hint}</small>
+        <small className="text-xs text-[var(--ink-hint)]">{hint}</small>
       )}
     </label>
   );
@@ -246,7 +246,7 @@ export function AdminDashboard() {
   const saveButton = (
     <button
       type="submit"
-      className="button button-primary mt-6 inline-flex items-center gap-2 rounded-2xl px-5 py-2.5 text-sm font-medium transition-all duration-200 hover:shadow-[var(--shadow-primary)]"
+      className="button button-primary mt-6 inline-flex items-center gap-2 rounded-2xl px-5 py-2.5 text-sm font-medium transition-all duration-200 hover:shadow-[var(--elevation-primary)]"
     >
       <Save size={16} /> Save changes
     </button>
@@ -261,7 +261,7 @@ export function AdminDashboard() {
         {/* Title row */}
         <div className="flex items-center justify-between gap-4 flex-wrap">
           <div>
-            <p className="text-[11px] uppercase tracking-wider text-[var(--ink-hint)] font-semibold">
+            <p className="text-xs uppercase tracking-wider text-[var(--ink-hint)] font-semibold">
               SAMPLE DATA · NOT ANALYTICS
             </p>
             <h1 className="text-lg font-bold mt-1">Welcome to your demo</h1>
@@ -280,29 +280,29 @@ export function AdminDashboard() {
 
         {/* Stats grid */}
         <div className="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-4 my-6">
-          <article className="border border-[var(--border)] rounded-2xl p-4 flex flex-col gap-1.5 bg-[var(--surface)] transition-shadow duration-200 hover:shadow-[var(--shadow-sm)]">
-            <span className="text-[11px] text-[var(--ink-hint)]">Demo product</span>
+          <article className="border border-[var(--border)] rounded-2xl p-4 flex flex-col gap-1.5 bg-[var(--surface)] transition-shadow duration-200 hover:shadow-[var(--elevation-sm)]">
+            <span className="text-xs text-[var(--ink-hint)]">Demo product</span>
             <b className="text-lg text-[var(--ink)]">{data.product.name}</b>
-            <small className="text-[10px] text-[var(--ink-tertiary)]">Local preview content</small>
+            <small className="text-xs text-[var(--ink-tertiary)]">Local preview content</small>
           </article>
-          <article className="border border-[var(--border)] rounded-2xl p-4 flex flex-col gap-1.5 bg-[var(--surface)] transition-shadow duration-200 hover:shadow-[var(--shadow-sm)]">
-            <span className="text-[11px] text-[var(--ink-hint)]">Visible variants</span>
+          <article className="border border-[var(--border)] rounded-2xl p-4 flex flex-col gap-1.5 bg-[var(--surface)] transition-shadow duration-200 hover:shadow-[var(--elevation-sm)]">
+            <span className="text-xs text-[var(--ink-hint)]">Visible variants</span>
             <b className="text-lg text-[var(--ink)]">
               {data.variants.filter((v) => v.visible).length}
             </b>
-            <small className="text-[10px] text-[var(--ink-tertiary)]">Colors are provisional</small>
+            <small className="text-xs text-[var(--ink-tertiary)]">Colors are provisional</small>
           </article>
-          <article className="border border-[var(--border)] rounded-2xl p-4 flex flex-col gap-1.5 bg-[var(--surface)] transition-shadow duration-200 hover:shadow-[var(--shadow-sm)]">
-            <span className="text-[11px] text-[var(--ink-hint)]">Current offer</span>
+          <article className="border border-[var(--border)] rounded-2xl p-4 flex flex-col gap-1.5 bg-[var(--surface)] transition-shadow duration-200 hover:shadow-[var(--elevation-sm)]">
+            <span className="text-xs text-[var(--ink-hint)]">Current offer</span>
             <b className="text-lg text-[var(--ink)]">
               {data.offer.quantity} for EGP {data.offer.price}
             </b>
-            <small className="text-[10px] text-[var(--ink-tertiary)]">Editable demo offer</small>
+            <small className="text-xs text-[var(--ink-tertiary)]">Editable demo offer</small>
           </article>
-          <article className="border border-[var(--border)] rounded-2xl p-4 flex flex-col gap-1.5 bg-[var(--surface)] transition-shadow duration-200 hover:shadow-[var(--shadow-sm)]">
-            <span className="text-[11px] text-[var(--ink-hint)]">Storage</span>
+          <article className="border border-[var(--border)] rounded-2xl p-4 flex flex-col gap-1.5 bg-[var(--surface)] transition-shadow duration-200 hover:shadow-[var(--elevation-sm)]">
+            <span className="text-xs text-[var(--ink-hint)]">Storage</span>
             <b className="text-lg text-[var(--ink)]">This browser</b>
-            <small className="text-[10px] text-[var(--ink-tertiary)]">Not shared or secure</small>
+            <small className="text-xs text-[var(--ink-tertiary)]">Not shared or secure</small>
           </article>
         </div>
 
@@ -381,11 +381,11 @@ export function AdminDashboard() {
             .sort((a, b) => a.order - b.order)
             .map((v, i) => (
               <article
-                className="grid grid-cols-[24px_1fr_auto_36px] items-start gap-3.5 border border-[var(--border)] rounded-2xl p-4 bg-[var(--surface)] transition-shadow duration-200 hover:shadow-[var(--shadow-xs)]"
+                className="grid grid-cols-[24px_1fr_auto_36px] items-start gap-3.5 border border-[var(--border)] rounded-2xl p-4 bg-[var(--surface)] transition-shadow duration-200 hover:shadow-[var(--elevation-xs)]"
                 key={v.id}
               >
                 <span
-                  className="w-6 h-6 rounded-full border border-white/20 mt-2 shrink-0 shadow-[var(--shadow-xs)]"
+                  className="w-6 h-6 rounded-full border border-white/20 mt-2 shrink-0 shadow-[var(--elevation-xs)]"
                   style={{ background: v.color }}
                 />
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -506,7 +506,7 @@ export function AdminDashboard() {
           </button>
         </div>
 
-        <p className="text-[11px] text-[var(--ink-hint)] mt-3">
+        <p className="text-xs text-[var(--ink-hint)] mt-3">
           Images are local references. Upload persistence is not implemented.
         </p>
       </>
@@ -541,7 +541,7 @@ export function AdminDashboard() {
                   ) : (
                     <>
                       <ImageIcon className="text-[var(--ink-hint)]" />
-                      <span className="text-[10px] text-[var(--ink-hint)]">
+                      <span className="text-xs text-[var(--ink-hint)]">
                         Photo needed
                       </span>
                     </>
@@ -985,13 +985,13 @@ export function AdminDashboard() {
             <span className="font-extrabold text-[var(--ink)] text-sm">
               NEW <b className="text-[var(--primary)] font-extrabold">CETRiS</b>
             </span>
-            <small className="block text-[9px] font-bold tracking-widest text-[var(--ink-secondary)] opacity-70 uppercase">
+            <small className="block text-xs font-bold tracking-widest text-[var(--ink-secondary)] uppercase">
               DEMO CONSOLE
             </small>
           </span>
         </Link>
 
-        <div className="inline-flex items-center gap-1.5 text-[10px] font-bold tracking-wider text-[var(--warning-fg)] bg-[var(--warning-bg)] border border-[var(--warning-border)] py-1 px-2.5 rounded-full mt-5 mb-4 self-start">
+        <div className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-[var(--warning-fg)] bg-[var(--warning-bg)] border border-[var(--warning-border)] py-1 px-2.5 rounded-full mt-5 mb-4 self-start">
           <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
           DEMO MODE
         </div>
@@ -1000,10 +1000,9 @@ export function AdminDashboard() {
           {tabs.map((t) => (
             <button
               key={t.id}
-              data-tooltip={t.title}
-              className={`app-tooltip flex items-center gap-3 border-0 rounded-2xl text-left py-2.5 px-3.5 text-xs font-semibold cursor-pointer transition-all duration-200 w-full max-md:shrink-0 max-md:w-auto ${
+              className={`flex items-center gap-3 border-0 rounded-2xl text-left py-2.5 px-3.5 text-xs font-semibold cursor-pointer transition-all duration-200 w-full max-md:shrink-0 max-md:w-auto ${
                 tab === t.id
-                  ? "bg-[var(--primary)] text-white shadow-xs"
+                  ? "bg-[var(--primary)] text-[var(--on-primary)] shadow-xs"
                   : "bg-transparent text-[var(--ink-secondary)] hover:text-[var(--ink)] hover:bg-[var(--surface-soft)]"
               }`}
               onClick={() => setTab(t.id)}
@@ -1027,7 +1026,7 @@ export function AdminDashboard() {
       {/* ── Main content ─────────────────────────────────────── */}
       <main className="px-4 md:px-8 pb-8 min-w-0">
         {/* Demo banner */}
-        <div className="mt-5 mb-6 bg-[var(--warning-bg)] border border-[var(--warning-border)] rounded-2xl text-[var(--warning-fg)] py-3 px-4 flex gap-3 text-[11px]">
+        <div className="mt-5 mb-6 bg-[var(--warning-bg)] border border-[var(--warning-border)] rounded-2xl text-[var(--warning-fg)] py-3 px-4 flex gap-3 text-xs">
           <b>Demo Mode</b>
           <span>
             Changes are stored locally in this browser only. This is not secure
@@ -1037,14 +1036,14 @@ export function AdminDashboard() {
 
         {/* Top bar */}
         <div className="flex items-center justify-between pb-5 flex-wrap gap-3">
-          <span className="text-[11px] text-[var(--ink-secondary)] font-semibold uppercase tracking-wider">
+          <span className="text-xs text-[var(--ink-secondary)] font-semibold uppercase tracking-wider">
             NEW CETRiS <span className="opacity-40">/</span> {tabs.find((t) => t.id === tab)?.title}
           </span>
           <div className="flex items-center gap-2.5">
             <button
               onClick={() => toggleTheme()}
               aria-label="Toggle theme"
-              className="app-tooltip button button-outline inline-flex items-center justify-center w-8 h-8 rounded-xl text-xs transition-colors cursor-pointer"
+              data-side="bottom" className="app-tooltip button button-outline inline-flex items-center justify-center w-8 h-8 rounded-xl text-xs transition-colors cursor-pointer"
               data-tooltip={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
             >
               {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
@@ -1069,7 +1068,7 @@ export function AdminDashboard() {
 
         {/* Panel */}
         <section
-          className="max-w-[1040px] mx-auto mt-7 bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-6 md:p-8 min-h-[350px] shadow-[var(--shadow-xs)]"
+          className="max-w-[1040px] mx-auto mt-7 bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-6 md:p-8 min-h-[350px] shadow-[var(--elevation-xs)]"
           key={tab}
         >
           {body}
@@ -1079,14 +1078,14 @@ export function AdminDashboard() {
         {notice && (
           <div
             role="status"
-            className="fixed z-50 bottom-6 right-6 bg-[var(--accent-dark)] text-white px-5 py-3 rounded-2xl text-[13px] shadow-[var(--shadow-md)] animate-[toast-in_0.3s_var(--ease-spring)_both]"
+            className="fixed z-50 bottom-6 right-6 bg-[#1c704d] text-white px-5 py-3 rounded-2xl text-[13px] shadow-[var(--elevation-md)] animate-[toast-in_0.3s_var(--ease-spring)_both]"
           >
             {notice}
           </div>
         )}
 
         {/* Footnote */}
-        <div className="text-center text-[11px] text-[var(--ink-hint)] mt-6 pb-4">
+        <div className="text-center text-xs text-[var(--ink-hint)] mt-6 pb-4">
           Sample demo content · Not connected to a backend · No real analytics
         </div>
       </main>

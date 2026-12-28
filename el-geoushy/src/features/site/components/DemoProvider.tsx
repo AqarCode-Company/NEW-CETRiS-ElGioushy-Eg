@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import type { DemoData, Locale } from "@/types/site";
 import { demoSeed } from "@/features/product/data/product.seed";
 import { demoRepository } from "@/lib/repositories/demo-data";
@@ -19,8 +19,9 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
   const [data, setData] = useState<DemoData>(demoSeed);
   const [locale, setLocaleState] = useState<Locale>("ar");
   const [theme, setTheme] = useState<"light" | "dark">("light");
-  useEffect(() => {
-    // Hydrate browser-only overrides after server rendering to avoid hydration mismatches.
+  useLayoutEffect(() => {
+    // Apply browser-only overrides after hydration but before the next paint, so the
+    // saved language and theme do not flash.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setData(demoRepository.load());
     const savedTheme = window.localStorage.getItem("new-cetris-theme");
@@ -41,6 +42,10 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
       document.documentElement.dir = saved === "ar" ? "rtl" : "ltr";
     }
   }, []);
+  useEffect(() => {
+    // Runs after the saved language has rendered; see the inline script in layout.tsx.
+    delete document.documentElement.dataset.localePending;
+  }, [locale]);
   useEffect(() => {
     document.title = data.settings.pageTitle[locale];
     document
