@@ -28,6 +28,7 @@ The site and the API share one version. See [docs/RELEASES.md](docs/RELEASES.md)
 - Arabic text uses the Cairo font and English text uses Plus Jakarta Sans.
 - The 404 and error pages have a new design and appear in both languages.
 - The home hero uses the brand photo as its background and fits the height of the screen, and the header floats once the page scrolls.
+- The two-bottle offer is shown as a real offer, not a demo, and says that shipping is extra.
 - Variants are named by color only, because scents are not confirmed.
 - Bottle images are WebP and go through the image optimizer, and fewer font files are loaded.
 - API: the database schema is now managed with EF Core migrations.

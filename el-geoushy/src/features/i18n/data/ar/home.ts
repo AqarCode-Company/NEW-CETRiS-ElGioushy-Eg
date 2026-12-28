@@ -9,5 +9,5 @@ export const home = {
   galleryTitle: "نيو سيترس على فيسبوك",
   galleryLink: "زيارة الصفحة",
   faqHeadline: "إجابات واضحة",
-  offerDemoDescription: "عرض تجريبي قابل للتعديل من لوحة الإدارة.",
+  offerDescription: "السعر لا يشمل مصاريف الشحن.",
 } as const;

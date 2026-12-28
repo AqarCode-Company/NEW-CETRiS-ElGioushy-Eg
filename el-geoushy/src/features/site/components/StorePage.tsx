@@ -224,7 +224,7 @@ function OfferBlock({ locale, onOffersPage = false }: { locale: Locale; onOffers
             : `${data.offer.quantity} bottles for ${currency} ${data.offer.price}`}
         </h2>
         <p className="text-sm text-slate-200 leading-relaxed max-w-lg">
-          {translateHome(locale).offerDemoDescription}
+          {translateHome(locale).offerDescription}
         </p>
       </div>
 
