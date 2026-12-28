@@ -1,13 +1,13 @@
-# NEW CETRiS documentation
+# Documentation
 
-| Document                                          | Purpose                                          |
-| ------------------------------------------------- | ------------------------------------------------ |
-| [Frontend architecture](FRONTEND_ARCHITECTURE.md) | Next.js routes, feature boundaries and data flow |
-| [Frontend setup](FRONTEND_SETUP.md)               | Install, run and check the frontend              |
-| [Demo data](FRONTEND_DEMO_DATA.md)                | Seed content, local storage and reset behavior   |
-| [Brand and content](CONTENT_AND_BRAND.md)         | Confirmed facts and safe copy rules              |
-| [Maps and reviews](GOOGLE_MAPS_REVIEWS.md)        | Maps, review destination and owner verification  |
-| [Deployment](DEPLOYMENT.md)                       | Frontend demo deployment notes                   |
-| [Future backend plan](FUTURE_BACKEND_PLAN.md)     | Proposed later integration only                  |
+| Document | Read it to |
+| --- | --- |
+| [Development](DEVELOPMENT.md) | Set up, run, and check the project |
+| [Architecture](ARCHITECTURE.md) | Find where code lives and how data flows |
+| [Content and brand](CONTENT_AND_BRAND.md) | See which product facts are confirmed and what the site may say |
+| [Deployment](DEPLOYMENT.md) | Publish the site |
+| [Releases](RELEASES.md) | Version and publish a release |
+| [Backend](BACKEND.md) | Work on the API or plan its integration |
+| [API reference](API.md) | Look up endpoints, limits, and errors |
 
-The existing ASP.NET Core source is preserved for a later phase. The public MVP has no backend connection.
+Repository rules are in [AGENTS.md](../AGENTS.md), and the contribution steps are in [CONTRIBUTING.md](../CONTRIBUTING.md).

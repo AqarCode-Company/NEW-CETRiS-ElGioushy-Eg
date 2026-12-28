@@ -1,32 +1,31 @@
-# Existing API reference — not used by the MVP
+# API reference
 
-> The NEW CETRiS MVP has no API calls or working backend integration. This document describes existing backend source only; proposed future integration is in [FUTURE_BACKEND_PLAN.md](FUTURE_BACKEND_PLAN.md).
+The website does not call this API yet; see the [integration plan](BACKEND.md#connecting-the-site).
 
-Base URL in development: `http://localhost:5080`
-
-All responses are JSON. Domain validation failures return `application/problem+json`
-with status `400`.
+The development base URL is `http://localhost:5080`. Responses are JSON.
 
 ## Endpoints
 
 | Method | Path | Description |
 | --- | --- | --- |
-| GET | `/` | Service banner and links |
+| GET | `/` | Service name and links |
 | GET | `/health` | Health check |
-| GET | `/openapi/v1.json` | OpenAPI document (development only) |
-| GET | `/api/categories` | List categories ordered by `sortOrder` |
-| GET | `/api/products` | Paged product list with filtering |
-| GET | `/api/products/{slug}` | One active product |
-| POST | `/api/products` | Create a product (Development only) |
-| POST | `/api/contact` | Store a contact-form message (5 requests per IP per 10 minutes) |
-| POST | `/api/client-errors` | Receive a frontend runtime error report |
+| GET | `/openapi/v1.json` | OpenAPI document, in Development only |
+| GET | `/api/categories` | Categories, ordered by `sortOrder` |
+| GET | `/api/products` | Paged list of active products |
+| GET | `/api/products/{slug}` | One active product, or `404` |
+| POST | `/api/products` | Create a product, in Development only; `404` elsewhere |
+| POST | `/api/contact` | Store a contact message |
+| POST | `/api/client-errors` | Log a browser error report |
 
-Public write endpoints are rate limited by client IP: contact submissions allow
-5 requests per 10 minutes and client error reports allow 30 per minute. Excess
-requests receive `429 Too Many Requests`. Requests over 64 KB receive `413`; the
-contact and client-error fields also have explicit length limits. The limits are
-in-memory per API instance, so production deployments with multiple instances
-should also configure equivalent reverse-proxy limits.
+## Limits
+
+| Endpoint | Limit per client IP |
+| --- | --- |
+| `POST /api/contact` | 5 requests per 10 minutes |
+| `POST /api/client-errors` | 30 requests per minute |
+
+Requests over a limit receive `429`, and bodies over 64 KB receive `413`. Limits are kept in memory for each instance, so a deployment with several instances also needs limits at its reverse proxy.
 
 ## GET /api/products
 
@@ -38,12 +37,7 @@ Query parameters:
 | `search` | string | – | Matches Arabic name or short description |
 | `sort` | string | featured | `featured`, `name-asc`, `name-desc` |
 | `page` | int | 1 | 1-based |
-| `pageSize` | int | 20 | 1–100 |
-
-`POST /api/products` is registered only when the API runs in the Development
-environment. In other environments it is unavailable and returns `404`. Use a
-controlled, authorized deployment or database maintenance process for production
-catalog changes until an authenticated admin workflow is implemented.
+| `pageSize` | int | 20 | 1–100; other values fall back to 20 |
 
 Response:
 
@@ -89,8 +83,15 @@ Response:
 }
 ```
 
-`201 Created` with `{ "id": 1 }`. Name, phone, subject, and message are required;
-oversized or missing fields return `400` with validation details.
+Returns `201 Created` with `{ "id": 1 }`. Missing or oversized fields return `400` with details.
+
+| Field | Required | Maximum length |
+| --- | --- | --- |
+| `name` | Yes | 200 |
+| `phone` | Yes | 40 |
+| `email` | No | 320 |
+| `subject` | Yes | 120 |
+| `message` | Yes | 2000 |
 
 ## POST /api/client-errors
 
@@ -98,17 +99,17 @@ oversized or missing fields return `400` with validation details.
 {
   "message": "Something failed",
   "stack": "Error: ...",
-  "route": "/products",
+  "route": "/product",
   "mechanism": "react_error_boundary",
   "timestamp": "2026-01-01T00:00:00.000Z"
 }
 ```
 
-`202 Accepted`. The payload is written to the API log at warning level.
+Returns `202 Accepted` and writes the report to the API log as a warning. Only `message` is required. Maximum lengths are 4000 for `message`, 12000 for `stack`, 2048 for `route`, and 128 for `mechanism`. Do not send personal data.
 
 ## Errors
 
-Domain failures:
+Broken business rules return `400` as `application/problem+json`:
 
 ```json
 {
@@ -120,5 +121,4 @@ Domain failures:
 }
 ```
 
-Unhandled failures use the standard ASP.NET Core ProblemDetails shape with
-status `500`.
+Unexpected failures return `500` in the same ProblemDetails format.
