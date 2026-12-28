@@ -9,5 +9,5 @@ export const home = {
   galleryTitle: "NEW CETRiS on Facebook",
   galleryLink: "Visit the page",
   faqHeadline: "Clear answers",
-  offerDemoDescription: "Editable demo offer managed in the admin dashboard.",
+  offerDescription: "Shipping is not included in the price.",
 } as const;

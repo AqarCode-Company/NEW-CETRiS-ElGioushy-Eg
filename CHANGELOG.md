@@ -30,6 +30,7 @@ First public release of the NEW CETRiS site.
 - The site moved from TanStack Start and Vite to Next.js, and from a multi-product catalog to one product.
 - Arabic text uses the Cairo font and English text uses Plus Jakarta Sans.
 - The 404 and error pages have a new design and appear in both languages.
+- The two-bottle offer is shown as a real offer, not a demo, and says that shipping is extra.
 - Variants are named by color only, because scents are not confirmed.
 - Bottle images are WebP and go through the image optimizer, and fewer font files are loaded.
 - API: the database schema is now managed with EF Core migrations.
