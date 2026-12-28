@@ -8,7 +8,7 @@ export const pages = {
   directionsIntro: "تعليمات الاستخدام المعروضة من المواد المقدمة من المالك.",
   offerEyebrow: "عرض NEW CETRiS",
   offerIntro: "الأسعار أدناه بيانات تجريبية قابلة للتعديل.",
-  offerNote: "لا توجد تفاصيل إضافية عن الشحن أو مدة العرض مؤكدة حاليًا.",
+  offerNote: "مصاريف الشحن غير مشمولة في السعر، ومدة العرض غير محددة حاليًا.",
   productTitle: "NEW CETRiS منظف متعدد الاستخدامات",
   productEyebrow: "تفاصيل المنتج",
   availableVariants: "الألوان المتاحة",
