@@ -42,6 +42,8 @@ First public release of the NEW CETRiS site.
 - Pages scrolled sideways on phones in Arabic.
 - Text contrast was too low in the light and dark themes.
 - The sitemap and robots file pointed to a placeholder domain.
+- The release workflow packaged a folder that no longer exists, so no release could be published.
+- Link preview images pointed to `localhost` in builds made outside Vercel.
 
 ### Removed
 

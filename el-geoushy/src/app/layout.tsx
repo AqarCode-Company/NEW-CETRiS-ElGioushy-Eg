@@ -19,6 +19,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://new-cetris.vercel.app"),
   title: "NEW CETRiS | منظف متعدد الاستخدامات",
   description: "تعرّف على NEW CETRiS من الجيوشي للمنظفات الصناعية.",
   applicationName: "NEW CETRiS",
