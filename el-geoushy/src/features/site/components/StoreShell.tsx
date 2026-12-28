@@ -1,8 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Menu,
   X,
@@ -17,11 +16,10 @@ import {
 import { useDemo } from "./DemoProvider";
 import { translate, translateHome } from "@/features/i18n";
 import { getVerifiedWhatsAppUrl, getWhatsAppChatUrl } from "@/lib/whatsapp";
+import { STORE_PATHS, StoreLink } from "./StoreLink";
 import { WhatsAppChat } from "./WhatsAppChat";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { FacebookIcon, InstagramIcon, TwitterIcon } from "@/components/ui/BrandIcons";
-
-const paths = ["/", "/product", "/uses", "/how-to-use", "/offers", "/faq", "/contact"];
 
 export function StoreShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -37,25 +35,39 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
     window.addEventListener("keydown", closeOnEscape);
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, [open]);
+  const topRef = useRef<HTMLSpanElement>(null);
+  const [atTop, setAtTop] = useState(true);
+  const isAdmin = pathname.startsWith("/admin");
+  useEffect(() => {
+    if (!topRef.current) return;
+    const observer = new IntersectionObserver(([entry]) => setAtTop(entry?.isIntersecting ?? true));
+    observer.observe(topRef.current);
+    return () => observer.disconnect();
+  }, [isAdmin]);
+  // Only the home page has a photo under the header.
+  const overPhoto = pathname === "/" && atTop && !open;
   const whatsappUrl =
     getVerifiedWhatsAppUrl(
       data.settings.whatsappNumber,
       data.settings.whatsappNumberNeedsVerification,
     ) || getWhatsAppChatUrl(data.settings.whatsappNumber || "+201016264326");
 
-  if (pathname.startsWith("/admin")) return <div dir="ltr" lang="en">{children}</div>;
+  if (isAdmin) return <div dir="ltr" lang="en">{children}</div>;
 
   return (
     <div
-      className="store-shell min-h-screen flex flex-col"
+      className="store-shell relative min-h-screen flex flex-col"
       dir={locale === "ar" ? "rtl" : "ltr"}
       lang={locale}
     >
-      {/* Main Sticky Header (Soft blur, clean borderless elevation) */}
-      <header className="site-header sticky top-0 z-40 backdrop-blur-md bg-surface/95 shadow-xs transition-colors duration-200">
-        <div className="wrap flex items-center justify-between h-20 gap-3">
+      <span ref={topRef} className="absolute top-0 h-6 w-px pointer-events-none" aria-hidden="true" />
+      <header
+        className={`site-header sticky top-0 z-40 ${overPhoto ? "over-photo" : ""}`}
+        data-floating={!atTop || open}
+      >
+        <div className="header-bar">
           <div className="flex items-center gap-3">
-            <Link href="/" className="wordmark flex items-center gap-3 group" aria-label="NEW CETRiS home">
+            <StoreLink href="/" className="wordmark flex items-center gap-3 group" aria-label="NEW CETRiS home">
               <span className="wordmark-mark rounded-2xl flex items-center justify-center font-bold text-xl shadow-xs transition-transform duration-200 group-hover:scale-105">
                 C
               </span>
@@ -63,26 +75,24 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
                 NEW <b className="text-primary font-extrabold tracking-wider">CETRiS</b>
                 <small className="block text-xs tracking-widest text-muted mt-0.5">EL-GIOUSHY</small>
               </span>
-            </Link>
+            </StoreLink>
           </div>
 
           {/* Desktop Navigation */}
           <nav id="main-nav" className={open ? "main-nav is-open" : "main-nav"}>
             {c.nav.map((label, i) => {
-              const href = paths[i] ?? "/";
+              const href = STORE_PATHS[i] ?? "/";
               const isActive = pathname === href;
               return (
-                <Link
+                <StoreLink
                   key={href}
                   href={href}
                   onClick={() => setOpen(false)}
                   aria-current={isActive ? "page" : undefined}
-                  className={`text-base xl:text-sm font-semibold whitespace-nowrap transition-colors duration-200 py-2.5 xl:py-1.5 px-2.5 rounded-xl ${
-                    isActive ? "text-primary font-bold bg-primary/10" : "text-muted hover:text-primary hover:bg-surface-soft"
-                  }`}
+                  className="nav-link text-base xl:text-sm font-semibold whitespace-nowrap transition-colors duration-200 py-2.5 xl:py-1.5 px-3 xl:px-2.5 rounded-xl"
                 >
                   {label}
-                </Link>
+                </StoreLink>
               );
             })}
           </nav>
@@ -149,7 +159,7 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
           <div className="footer-top grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-10">
             {/* Column 1: Brand Info */}
             <div className="md:col-span-5 space-y-4">
-              <Link href="/" className="wordmark footer-mark flex items-center gap-3" aria-label="NEW CETRiS home">
+              <StoreLink href="/" className="wordmark footer-mark flex items-center gap-3" aria-label="NEW CETRiS home">
                 <span className="wordmark-mark rounded-2xl flex items-center justify-center font-bold text-xl text-primary bg-surface-tint border border-accent/30 shadow-xs">
                   C
                 </span>
@@ -157,7 +167,7 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
                   NEW <b className="text-accent font-extrabold tracking-wider">CETRiS</b>
                   <small className="block text-xs tracking-widest text-slate-300 mt-0.5">EL-GIOUSHY</small>
                 </span>
-              </Link>
+              </StoreLink>
               <p className="text-sm text-slate-300 leading-relaxed max-w-sm">{c.brandBy}</p>
               <p className="text-sm text-accent">{h.madeInEgypt}</p>
               <p className="text-sm text-slate-300 leading-relaxed max-w-sm">{data.settings.address[locale] || c.address}</p>
@@ -169,24 +179,24 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
                 {c.quickLinks}
               </span>
               <div className="footer-links flex flex-col items-start gap-1">
-                <Link href="/product" className="py-1.5 text-sm text-slate-300 hover:text-accent transition-colors duration-200">
+                <StoreLink href="/product" className="py-1.5 text-sm text-slate-300 hover:text-accent transition-colors duration-200">
                   {c.nav[1]}
-                </Link>
-                <Link href="/uses" className="py-1.5 text-sm text-slate-300 hover:text-accent transition-colors duration-200">
+                </StoreLink>
+                <StoreLink href="/uses" className="py-1.5 text-sm text-slate-300 hover:text-accent transition-colors duration-200">
                   {c.nav[2]}
-                </Link>
-                <Link href="/how-to-use" className="py-1.5 text-sm text-slate-300 hover:text-accent transition-colors duration-200">
+                </StoreLink>
+                <StoreLink href="/how-to-use" className="py-1.5 text-sm text-slate-300 hover:text-accent transition-colors duration-200">
                   {c.nav[3]}
-                </Link>
-                <Link href="/offers" className="py-1.5 text-sm text-slate-300 hover:text-accent transition-colors duration-200">
+                </StoreLink>
+                <StoreLink href="/offers" className="py-1.5 text-sm text-slate-300 hover:text-accent transition-colors duration-200">
                   {c.nav[4]}
-                </Link>
-                <Link href="/faq" className="py-1.5 text-sm text-slate-300 hover:text-accent transition-colors duration-200">
+                </StoreLink>
+                <StoreLink href="/faq" className="py-1.5 text-sm text-slate-300 hover:text-accent transition-colors duration-200">
                   {c.nav[5]}
-                </Link>
-                <Link href="/contact" className="py-1.5 text-sm text-slate-300 hover:text-accent transition-colors duration-200">
+                </StoreLink>
+                <StoreLink href="/contact" className="py-1.5 text-sm text-slate-300 hover:text-accent transition-colors duration-200">
                   {c.nav[6]}
-                </Link>
+                </StoreLink>
               </div>
             </div>
 
@@ -309,12 +319,12 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
           <div className="footer-bottom pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-300">
             <span>© {new Date().getFullYear()} NEW CETRiS · {c.address}</span>
             <span>{c.footerNote}</span>
-            <Link
+            <StoreLink
               href="/admin"
               className="text-accent hover:underline px-2.5 py-1 rounded-lg bg-white/5"
             >
               Admin demo
-            </Link>
+            </StoreLink>
           </div>
         </div>
       </footer>

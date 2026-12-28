@@ -1,0 +1,216 @@
+/* ═══════════════════════════════════════════════════════════════════
+   MOTION — one idea: the site is wiped clean, like the product does.
+   Every effect starts from finished content. Browsers without a feature
+   used here, and visitors who prefer reduced motion, see the page as is.
+   ═══════════════════════════════════════════════════════════════════ */
+
+@property --wipe {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+
+:root {
+  --reading: 1;          /* 1 = left to right, -1 = right to left */
+  --travel: 1;           /* 1 = forward in the menu order, -1 = back */
+  --fog: 0.22;           /* how visible text is before it is wiped */
+}
+:root[dir="rtl"] { --reading: -1; }
+
+@keyframes wipe { from { --wipe: 0%; } to { --wipe: 100%; } }
+@keyframes rise { from { opacity: 0; transform: translateY(20px); } }
+@keyframes page-leave { to { opacity: 0; } }
+@keyframes fog-clear {
+  from { visibility: visible; transform: translateX(0); }
+  to   { visibility: hidden; transform: translateX(calc(100% * var(--reading))); }
+}
+@keyframes bottle-in { from { opacity: 0; transform: translateY(28px) rotate(calc(5deg * var(--reading))); } }
+@keyframes bottle-rise { from { transform: translateY(22%) rotate(calc(-6deg * var(--reading))); } }
+@keyframes tile-settle { from { opacity: 0.15; transform: translateY(32px) scale(0.95); } }
+@keyframes check-draw { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+@keyframes step-fill { from { transform: scaleX(0); } }
+@keyframes photo-drift { from { transform: scale(1.16) translateY(-5%); } to { transform: scale(1.16) translateY(5%); } }
+@keyframes band-open { from { clip-path: inset(8% 7% round 40px); } to { clip-path: inset(0 0 round 24px); } }
+@keyframes orbit-grow { from { transform: scale(0.6); } to { transform: scale(1.25); } }
+@keyframes hero-sink { to { transform: translateY(16%) scale(1.06); } }
+@keyframes hero-lift { to { opacity: 0; transform: translateY(-48px); } }
+@keyframes menu-open { from { opacity: 0; clip-path: inset(0 0 100% 0); } to { opacity: 1; clip-path: inset(0 0 -40px 0); } }
+
+/* Room around the text, so the mask does not cut Arabic descenders. */
+.wipe {
+  display: block;
+  padding-block: 0.3em;
+  margin-block: -0.3em;
+}
+
+/* Decorative; hidden unless its animation runs. */
+.hero-fog {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.hero-fog::before {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: -45% 0;
+  visibility: hidden;
+  content: "";
+  background:
+    radial-gradient(circle at 22% 31%, rgb(255 255 255 / 0.85) 0 3px, transparent 4px) 0 0 / 113px 137px,
+    radial-gradient(circle at 71% 64%, rgb(255 255 255 / 0.7) 0 2px, transparent 3px) 0 0 / 71px 89px,
+    radial-gradient(circle at 48% 12%, rgb(255 255 255 / 0.55) 0 1px, transparent 2px) 0 0 / 37px 43px,
+    radial-gradient(ellipse at 83% 52%, rgb(255 255 255 / 0.8) 0 4px, transparent 5px) 0 0 / 167px 211px,
+    rgb(232 243 249 / 0.62);
+  backdrop-filter: blur(9px);
+  mask-image: linear-gradient(calc(90deg * var(--reading)), transparent, #000 30%);
+}
+
+.step-progress {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: 4px;
+  background: var(--primary);
+  transform-origin: left;
+}
+:root[dir="rtl"] .step-progress { transform-origin: right; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ── Opening a page ─────────────────────────────────────────── */
+  .wipe {
+    mask-image: linear-gradient(
+      calc(90deg * var(--reading)),
+      #000 calc(var(--wipe) * 1.35 - 35%),
+      rgb(0 0 0 / var(--fog)) calc(var(--wipe) * 1.35)
+    );
+  }
+  .wipe-load { animation: wipe 0.9s 0.12s var(--ease-out) both; }
+  .rise { animation: rise 0.6s calc(0.2s + var(--i, 0) * 0.08s) var(--ease-out) both; }
+  .hero-fog::before { animation: fog-clear 1.3s 0.25s cubic-bezier(0.65, 0, 0.35, 1) both; }
+
+  /* ── Scrolling through sections ─────────────────────────────── */
+  @supports (animation-timeline: view()) {
+    .wipe-scroll {
+      animation: wipe linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+    .hero { view-timeline: --hero; }
+    .hero-media {
+      animation: hero-sink linear both;
+      animation-timeline: --hero;
+      animation-range: exit 0% exit 100%;
+    }
+    .hero-copy {
+      animation: hero-lift linear both;
+      animation-timeline: --hero;
+      animation-range: exit 25% exit 85%;
+    }
+    .bottle-rise {
+      animation: bottle-rise var(--ease-out) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover calc(38% + var(--i, 0) * 4%);
+    }
+    .tile-settle {
+      animation: tile-settle var(--ease-out) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry calc(85% + var(--i, 0) * 15%);
+    }
+    .check-draw path {
+      stroke-dasharray: 24;
+      animation: check-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 30%;
+    }
+    .steps { view-timeline: --steps; }
+    .step-progress {
+      animation: step-fill linear both;
+      animation-timeline: --steps;
+      animation-range: cover calc(20% + var(--i, 0) * 10%) cover calc(30% + var(--i, 0) * 10%);
+    }
+    .photo-drift {
+      animation: photo-drift linear both;
+      animation-timeline: view();
+    }
+    .offer-band {
+      view-timeline: --offer;
+      animation: band-open var(--ease-out) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+    .offer-orbit {
+      animation: orbit-grow linear both;
+      animation-timeline: --offer;
+    }
+  }
+
+  /* ── Answers to a tap ───────────────────────────────────────── */
+  .bottle-swap { animation: bottle-in 0.45s var(--ease-out) both; }
+  .product-stage { transition: background-color var(--duration-slow) ease; }
+
+  @media (max-width: 1279px) {
+    .main-nav.is-open { animation: menu-open 0.32s var(--ease-out) both; }
+  }
+
+  @supports (interpolate-size: allow-keywords) {
+    .faq-item { interpolate-size: allow-keywords; }
+    .faq-item::details-content {
+      block-size: 0;
+      overflow: clip;
+      opacity: 0;
+      transition:
+        block-size var(--duration-normal) var(--ease-out),
+        opacity var(--duration-normal) ease,
+        content-visibility var(--duration-normal) allow-discrete;
+    }
+    .faq-item[open]::details-content { block-size: auto; opacity: 1; }
+  }
+}
+
+/* ── Moving between pages (React <ViewTransition>) ──────────────── */
+:root:active-view-transition-type(nav-back) { --travel: -1; }
+
+/* Named only while navigating: the theme switch animates the whole page as one. */
+:root:active-view-transition-type(nav-forward, nav-back) .site-header { view-transition-name: site-header; }
+:root:active-view-transition-type(nav-forward, nav-back) .whatsapp-widget-container { view-transition-name: whatsapp; }
+
+/* React shrinks this overlay to nothing so the page stays clickable, but in a right-to-left
+   page that moves every snapshot off screen. Keep it full size and let clicks through instead. */
+:root:active-view-transition-type(nav-forward, nav-back)::view-transition {
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: none;
+}
+:root:active-view-transition-type(nav-forward, nav-back)::view-transition-group(root) { animation-duration: 0.01s; }
+::view-transition-group(site-header),
+::view-transition-group(whatsapp) { z-index: 10; animation: none; }
+::view-transition-old(site-header),
+::view-transition-old(whatsapp) { display: none; }
+::view-transition-new(site-header),
+::view-transition-new(whatsapp) { animation: none; }
+
+::view-transition-old(.page) { animation: page-leave 0.3s 0.2s ease-in both; }
+::view-transition-new(.page) {
+  mix-blend-mode: normal;
+  mask-image: linear-gradient(
+    calc(90deg * var(--reading) * var(--travel)),
+    #000 calc(var(--wipe) * 1.35 - 35%),
+    transparent calc(var(--wipe) * 1.35)
+  );
+  animation: wipe 0.6s cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+
+::view-transition-group(.bottle) {
+  z-index: 5;
+  animation-duration: 0.6s;
+  animation-timing-function: var(--ease-out);
+}
+::view-transition-old(.bottle),
+::view-transition-new(.bottle) { height: 100%; object-fit: contain; }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}

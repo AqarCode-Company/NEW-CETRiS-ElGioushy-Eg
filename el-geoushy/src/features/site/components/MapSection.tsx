@@ -23,7 +23,9 @@ export function MapSection({ compact = false }: { compact?: boolean }) {
           {c.findUs}
         </span>
         <h2 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
-          {locale === "ar" ? "الجيوشي للمنظفات الصناعية" : "El-Gioushy Industrial Detergents"}
+          <span className="wipe wipe-scroll">
+            {locale === "ar" ? "الجيوشي للمنظفات الصناعية" : "El-Gioushy Industrial Detergents"}
+          </span>
         </h2>
         <p className="text-sm text-muted leading-relaxed">
           {data.settings.address[locale] || c.address}

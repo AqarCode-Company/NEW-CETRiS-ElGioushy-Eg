@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ar" dir="rtl" suppressHydrationWarning className={`${cairo.variable} ${jakarta.variable}`}>
+    <html lang="ar" dir="rtl" data-scroll-behavior="smooth" suppressHydrationWarning className={`${cairo.variable} ${jakarta.variable}`}>
       <head>
         <script
           dangerouslySetInnerHTML={{

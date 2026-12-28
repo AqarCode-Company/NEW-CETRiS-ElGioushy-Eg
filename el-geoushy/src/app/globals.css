@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./motion.css" layer(components);
 
 /* Tailwind only generates classes such as `text-primary` for tokens listed here.
    Each one points at a variable below, so dark mode keeps working. */
@@ -95,6 +96,7 @@
   /* ── Containers ──────────────────────────────────────────────── */
   --container-width: 1160px;
   --container-wide: 1240px;
+  --header-height: 80px;
 }
 
 html[data-theme="dark"] {
@@ -354,21 +356,80 @@ html[data-theme="dark"] .wordmark-mark {
 ::view-transition-old(root),
 ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
-/* Desktop vs Mobile Main Nav */
+/* Content on top of the hero photo. The photo is dark in both themes, so are its tokens. */
+.over-photo {
+  --ink: #ffffff;
+  --ink-secondary: #dbe7ee;
+  --primary: #8fd0f2;
+  --primary-hover: #b9e3f8;
+  --on-primary: #08202f;
+  --accent-ink: #8ed7ae;
+  --whatsapp-ink: #6ee7a0;
+  --surface: rgb(255 255 255 / 0.12);
+  --surface-soft: rgb(8 24 35 / 0.5);
+  --surface-tint: rgb(255 255 255 / 0.16);
+  --border: rgb(255 255 255 / 0.24);
+  --border-muted: rgb(255 255 255 / 0.4);
+  --border-accent: rgb(255 255 255 / 0.24);
+  color: var(--ink);
+}
+
+/* Header: part of the page at the top, a floating bar once the page scrolls.
+   Only the bar inside changes size, so the page below never moves. */
+.site-header {
+  display: grid;
+  height: var(--header-height);
+  place-items: center;
+  pointer-events: none;
+}
+.header-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(var(--container-width) + 32px, 100% - 16px);
+  height: 64px;
+  padding-inline: 8px;
+  border: 1px solid transparent;
+  border-radius: 22px;
+  pointer-events: auto;
+  transition:
+    height var(--duration-normal) var(--ease-out),
+    background-color var(--duration-normal) ease,
+    border-color var(--duration-normal) ease,
+    box-shadow var(--duration-normal) ease;
+}
+@media (min-width: 640px) {
+  .header-bar { padding-inline: 16px; }
+}
+.site-header[data-floating="true"] .header-bar {
+  height: 58px;
+  border-color: var(--border);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  box-shadow: var(--elevation-lg);
+  backdrop-filter: blur(16px) saturate(1.5);
+}
+
+.nav-link { color: var(--ink-secondary); }
+.nav-link:hover,
+.nav-link[aria-current] { color: var(--primary); }
+.nav-link[aria-current] { background: color-mix(in srgb, var(--primary) 12%, transparent); }
+
 @media (max-width: 1279px) {
   .main-nav {
     display: none;
     position: absolute;
-    top: 100%;
-    right: 0;
-    left: 0;
+    top: calc(100% + 8px);
+    inset-inline: 0;
     background: var(--surface);
-    padding: 16px 24px;
-    box-shadow: var(--elevation-md);
-    border-radius: 0 0 16px 16px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: var(--elevation-lg);
     flex-direction: column;
-    gap: 4px;
-    max-height: calc(100dvh - 80px);
+    gap: 2px;
+    max-height: calc(100dvh - 96px);
     overflow-y: auto;
   }
   .main-nav.is-open {
@@ -378,10 +439,117 @@ html[data-theme="dark"] .wordmark-mark {
 
 @media (min-width: 1280px) {
   .main-nav {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 4px;
   }
+
+  /* One highlight that glides to the hovered link and rests on the current page. */
+  @supports (anchor-name: --nav) and (inset: anchor(top)) {
+    .nav-link { position: relative; }
+    .nav-link[aria-current] { background: none; anchor-name: --nav; }
+    .main-nav:has(.nav-link:hover) .nav-link[aria-current]:not(:hover) { anchor-name: none; }
+    .nav-link:hover { anchor-name: --nav; }
+    .main-nav:has(.nav-link:is(:hover, [aria-current]))::before {
+      position: absolute;
+      top: anchor(top);
+      right: anchor(right);
+      bottom: anchor(bottom);
+      left: anchor(left);
+      border-radius: 12px;
+      background: color-mix(in srgb, var(--primary) 14%, transparent);
+      content: "";
+      position-anchor: --nav;
+      transition: left var(--duration-normal) var(--ease-out), right var(--duration-normal) var(--ease-out);
+    }
+  }
+}
+
+/* Hero: the brand photo is the background. It is a portrait photo, so it is never
+   stretched across a wide screen: the sharp photo keeps its shape and a blurred
+   enlargement of its rope net continues it to the edges. */
+.hero {
+  --hero-height: max(100svh, 26rem);
+  --photo: clamp(300px, 60svh, 112vw);      /* width of the sharp photo */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: var(--hero-height);
+  margin-top: calc(var(--header-height) * -1);
+  overflow: clip;
+  background: #0c1f2c;
+}
+.hero-media { position: absolute; inset: 0; }
+.hero-backdrop {
+  object-fit: cover;
+  object-position: 50% 0;
+  filter: blur(10px) brightness(0.62);
+  transform: scale(2.4);
+  transform-origin: 40% 0;              /* the net only, without the bottles */
+}
+.hero-photo {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 50%;
+  width: var(--photo);
+  aspect-ratio: 4 / 5;
+  transform: translateX(calc(-50% * var(--reading)));
+  mask-image: linear-gradient(#0000 2%, #000 34%);
+}
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(8 24 35 / 0.82), rgb(8 24 35 / 0.7) 40%, transparent 66%);
+}
+.hero-copy {
+  position: relative;
+  padding-block: calc(var(--header-height) + 1.25rem) calc(var(--photo) * 0.84);
+}
+.hero-title {
+  font-size: clamp(2.125rem, 1.4rem + 3.4vw, 4.25rem);
+  line-height: 1.25;
+}
+
+/* Portrait tablets: the photo is narrower than the screen, so its sides fade too. */
+@media (min-width: 560px) {
+  .hero-photo {
+    mask-image: linear-gradient(#0000 2%, #000 34%), linear-gradient(to right, #0000, #000 18% 82%, #0000);
+    mask-composite: intersect;
+  }
+}
+
+@media (min-width: 1024px), (min-width: 640px) and (orientation: landscape) {
+  .hero {
+    --hero-height: clamp(26rem, 100svh, 62rem);
+    --photo: calc(var(--hero-height) * 0.8);
+    justify-content: center;
+  }
+  .hero-photo {
+    inset-inline: auto max(0px, 50% - var(--container-width) / 2 - 3rem);
+    transform: none;
+    mask-image: linear-gradient(to right, #0000, #000 22% 78%, #0000);
+  }
+  .hero-scrim {
+    background:
+      linear-gradient(rgb(8 24 35 / 0.78), transparent 10rem),
+      linear-gradient(calc(90deg * var(--reading)), rgb(8 24 35 / 0.86) 20%, rgb(8 24 35 / 0.6) 48%, transparent 66%);
+  }
+  .hero-copy { padding-block: calc(var(--header-height) + 1rem) 3.5rem; }
+  .hero-copy > * { max-width: 48%; }
+  .hero-copy > p { max-width: 42%; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero-title { font-size: 1.875rem; }
+}
+
+/* The rest of the home page slides over the hero as a sheet. */
+.home-sheet {
+  position: relative;
+  margin-top: -28px;
+  padding-top: 28px;
+  border-radius: 28px 28px 0 0;
+  background: var(--surface);
 }
 
 /* Toast animation */
@@ -407,7 +575,7 @@ html[data-theme="dark"] .wordmark-mark {
   position: relative;
   isolation: isolate;
   display: grid;
-  min-height: min(760px, calc(100svh - 88px));
+  min-height: min(760px, calc(100svh - var(--header-height)));
   place-items: center;
   overflow: hidden;
   padding: clamp(48px, 8vw, 104px) 24px;

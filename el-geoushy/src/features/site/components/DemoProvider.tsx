@@ -13,12 +13,16 @@ type DemoContextValue = {
   setLocale: (locale: Locale) => void;
   theme: "light" | "dark";
   toggleTheme: (origin?: { x: number; y: number }) => void;
+  /** Bottle color the visitor picked last, shared by the home and product pages. */
+  variantId?: string;
+  selectVariant: (id: string) => void;
 };
 const DemoContext = createContext<DemoContextValue | null>(null);
 export function DemoProvider({ children }: { children: React.ReactNode }) {
   const [data, setData] = useState<DemoData>(demoSeed);
   const [locale, setLocaleState] = useState<Locale>("ar");
   const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [variantId, selectVariant] = useState<string>();
   useLayoutEffect(() => {
     // Apply browser-only overrides after hydration but before the next paint, so the
     // saved language and theme do not flash.
@@ -102,8 +106,8 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
     setData(demoRepository.reset());
   };
   const value = useMemo(
-    () => ({ data, setData: save, reset, locale, setLocale, theme, toggleTheme }),
-    [data, locale, theme, toggleTheme],
+    () => ({ data, setData: save, reset, locale, setLocale, theme, toggleTheme, variantId, selectVariant }),
+    [data, locale, theme, toggleTheme, variantId],
   );
   return <DemoContext.Provider value={value}>{children}</DemoContext.Provider>;
 }
