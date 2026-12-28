@@ -16,7 +16,7 @@ function ProductVisual({
   label,
   capacity,
   packageType,
-  imageSrc = "/assets/products/cetris-hero.png",
+  imageSrc = "/assets/products/cetris-orange.webp",
 }: {
   label: string;
   capacity: string;
@@ -235,7 +235,7 @@ export function StorePage({ kind }: { kind: PageKind }) {
       name: "Variant 01",
       color: "#ff7a00",
       colorLabel: { ar: "برتقال", en: "Orange" },
-      imagePath: "/assets/products/cetris-orange.png",
+      imagePath: "/assets/products/cetris-orange.webp",
       altText: { ar: "", en: "" },
       visible: true,
       order: 1,
@@ -290,7 +290,7 @@ export function StorePage({ kind }: { kind: PageKind }) {
               label="NEW CETRiS 1-Liter trigger spray bottle"
               capacity={data.product.capacity}
               packageType={data.product.packageType[locale]}
-              imageSrc={activeVariant?.imagePath || "/assets/products/cetris-hero.png"}
+              imageSrc={activeVariant?.imagePath || "/assets/products/cetris-orange.webp"}
             />
           </div>
         </section>
@@ -503,7 +503,7 @@ export function StorePage({ kind }: { kind: PageKind }) {
               label="NEW CETRiS 1-Liter trigger spray bottle"
               capacity={data.product.capacity}
               packageType={data.product.packageType[locale]}
-              imageSrc={activeVariant?.imagePath || "/assets/products/cetris-hero.png"}
+              imageSrc={activeVariant?.imagePath || "/assets/products/cetris-orange.webp"}
             />
           </div>
           <div className="lg:col-span-6 space-y-5">
