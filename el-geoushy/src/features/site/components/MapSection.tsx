@@ -11,14 +11,14 @@ export function MapSection({ compact = false }: { compact?: boolean }) {
 
   return (
     <section
-      className={`location rounded-2xl border transition-all duration-300 ${
+      className={`location rounded-2xl border ${
         compact
           ? "location-compact p-6 sm:p-8 lg:p-10 bg-surface-soft border-border"
           : "p-6 sm:p-8 lg:p-12 bg-surface border-border shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
       }`}
     >
       <div className={`location-copy ${compact ? "space-y-4" : "lg:col-span-5 space-y-4"}`}>
-        <span className="eyebrow inline-flex items-center gap-2 text-xs font-bold text-primary tracking-wider uppercase">
+        <span className="eyebrow inline-flex items-center gap-2 text-sm font-bold text-primary">
           <MapPin size={16} />
           {c.findUs}
         </span>
@@ -31,7 +31,7 @@ export function MapSection({ compact = false }: { compact?: boolean }) {
 
         <div className="location-actions flex items-center gap-3 flex-wrap pt-2">
           <a
-            className="button button-primary inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-xs font-bold shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
+            className="button button-primary inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-bold shadow-sm transition-colors duration-200"
             href={directionsUrl}
             target="_blank"
             rel="noopener noreferrer"
@@ -40,16 +40,16 @@ export function MapSection({ compact = false }: { compact?: boolean }) {
             {c.directions}
           </a>
           <a
-            className="button button-outline inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-xs font-bold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xs"
+            className="button button-outline inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-bold transition-colors duration-200"
             href={data.settings.googleReviewUrl}
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Star size={17} className="text-amber-400" />
+            <Star size={17} className="text-amber-500" />
             {c.review}
           </a>
         </div>
-        <p className="review-note text-xs text-muted/80 pt-1">{c.reviewNote}</p>
+        <p className="review-note text-sm text-muted pt-1">{c.reviewNote}</p>
       </div>
 
       {!compact && (
@@ -70,7 +70,7 @@ export function MapSection({ compact = false }: { compact?: boolean }) {
             href={data.settings.googleMapsListingUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="absolute bottom-4 right-4 bg-surface/95 backdrop-blur-md px-3.5 py-2 rounded-xl text-xs font-bold text-primary border border-border shadow-md hover:bg-surface hover:scale-105 transition-all duration-200"
+            className="absolute bottom-4 end-4 bg-surface/95 backdrop-blur-md px-3.5 py-2 rounded-xl text-sm font-bold text-primary border border-border shadow-md hover:bg-surface transition-colors duration-200"
           >
             {c.directions}
           </a>

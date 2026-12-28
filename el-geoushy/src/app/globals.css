@@ -1,5 +1,29 @@
 @import "tailwindcss";
 
+/* Tailwind only generates classes such as `text-primary` for tokens listed here.
+   Each one points at a variable below, so dark mode keeps working. */
+@theme inline {
+  --color-ink: var(--ink);
+  --color-muted: var(--ink-secondary);
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-hover: var(--whatsapp-hover);
+  --color-whatsapp-ink: var(--whatsapp-ink);
+  --color-surface: var(--surface);
+  --color-surface-soft: var(--surface-soft);
+  --color-surface-tint: var(--surface-tint);
+  --color-surface-dark: var(--surface-dark);
+  --color-border: var(--border);
+  --shadow-xs: var(--elevation-xs);
+  --shadow-sm: var(--elevation-sm);
+  --shadow-md: var(--elevation-md);
+  --shadow-lg: var(--elevation-lg);
+}
+
 /* ═══════════════════════════════════════════════════════════════════
    DESIGN TOKENS — Single Source of Truth
    ═══════════════════════════════════════════════════════════════════ */
@@ -7,20 +31,26 @@
   color-scheme: light;
 
   /* ── Typography (Egyptian Cultural & Global Identity) ────────── */
-  --font-ar: var(--font-cairo), "Cairo", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
-  --font-latin: var(--font-jakarta), "Plus Jakarta Sans", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-ar: var(--font-cairo), -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+  --font-latin: var(--font-jakarta), var(--font-cairo), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   /* ── Core Palette ────────────────────────────────────────────── */
   --ink: #172b3a;
-  --ink-secondary: #657482;
-  --ink-tertiary: #7693a2;
-  --ink-hint: #8e8793;
+  --ink-secondary: #546372;
+  --ink-tertiary: #5a7281;
+  --ink-hint: #696371;
 
-  --primary: #1677b8;
+  --primary: #136ba6;
   --primary-dark: #123b5d;
+  --primary-hover: #123b5d;
+  --on-primary: #ffffff;
   --primary-light: #53b5e8;
   --accent: #8ed7ae;
-  --accent-dark: #4f8060;
+  --accent-dark: #3f7051;
+  --accent-ink: #2c7350;       /* accent for text and icons on light surfaces */
+  --whatsapp: #0f7a43;
+  --whatsapp-hover: #0b6136;
+  --whatsapp-ink: #0f7a43;
   --accent-muted: #70a57a;
   --accent-line: #a783c5;
 
@@ -31,12 +61,13 @@
   --surface-tint: #e8f7ef;
   --surface-dark: #102d42;
 
-  --border: rgb(23 43 58 / 0.05);
-  --border-soft: rgb(23 43 58 / 0.03);
-  --border-accent: rgb(22 119 184 / 0.12);
-  --border-muted: rgb(23 43 58 / 0.04);
+  --border: rgb(23 43 58 / 0.12);
+  --border-soft: rgb(23 43 58 / 0.06);
+  --border-control: #7f8d99;
+  --border-accent: rgb(19 107 166 / 0.2);
+  --border-muted: rgb(23 43 58 / 0.16);
 
-  --focus-ring: #72b9d9;
+  --focus-ring: #2f8fc9;
   --selection-bg: #d7f0e1;
   --selection-fg: #123b5d;
 
@@ -48,20 +79,11 @@
   --warning-fg: #694a31;
 
   /* ── Shadows ─────────────────────────────────────────────────── */
-  --shadow-xs: 0 2px 8px rgb(23 43 58 / 0.04);
-  --shadow-sm: 0 4px 14px rgb(23 43 58 / 0.06);
-  --shadow-md: 0 8px 22px rgb(23 43 58 / 0.08);
-  --shadow-lg: 0 12px 36px rgb(23 43 58 / 0.1);
-  --shadow-xl: 0 18px 55px rgb(23 43 58 / 0.12);
-  --shadow-primary: 0 7px 16px rgb(22 119 184 / 0.18);
-  --shadow-fab: 0 8px 25px rgb(24 46 32 / 0.25);
-
-  /* ── Radii (Centralized 2xl = 16px) ──────────────────────────── */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;    /* 2xl default */
-  --radius-xl: 20px;
-  --radius-full: 9999px;
+  --elevation-xs: 0 2px 8px rgb(23 43 58 / 0.04);
+  --elevation-sm: 0 4px 14px rgb(23 43 58 / 0.06);
+  --elevation-md: 0 8px 22px rgb(23 43 58 / 0.08);
+  --elevation-lg: 0 12px 36px rgb(23 43 58 / 0.1);
+  --elevation-primary: 0 7px 16px rgb(19 107 166 / 0.18);
 
   /* ── Transitions ─────────────────────────────────────────────── */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -84,11 +106,15 @@ html[data-theme="dark"] {
   --ink-hint: #8ba9ba;
 
   --primary: #53b5e8;
-  --primary-dark: #8ed7ae;
+  --primary-dark: #a9dbf5;
+  --primary-hover: #8fd0f2;
+  --on-primary: #08202f;
   --primary-light: #72c8f0;
   --accent: #8ed7ae;
   --accent-dark: #1c704d;
+  --accent-ink: #8ed7ae;
   --accent-muted: #4a9b6a;
+  --whatsapp-ink: #4be08a;
 
   --surface: #0e1b25;
   --surface-soft: #142633;
@@ -97,26 +123,35 @@ html[data-theme="dark"] {
   --surface-tint: #17364a;
   --surface-dark: #09141c;
 
-  --border: rgb(255 255 255 / 0.05);
-  --border-soft: rgb(255 255 255 / 0.03);
-  --border-accent: rgb(83 181 232 / 0.12);
-  --border-muted: rgb(255 255 255 / 0.04);
+  --border: rgb(255 255 255 / 0.12);
+  --border-soft: rgb(255 255 255 / 0.06);
+  --border-control: #6d8494;
+  --border-accent: rgb(83 181 232 / 0.25);
+  --border-muted: rgb(255 255 255 / 0.16);
+
+  --focus-ring: #72c8f0;
+  --danger: #f0a3a3;
+  --danger-border: #5a3438;
+  --warning-bg: #33271c;
+  --warning-border: #5b4630;
+  --warning-fg: #f3cfa8;
 
   --selection-bg: #17364a;
   --selection-fg: #e7f0f6;
 
-  --shadow-xs: 0 2px 8px rgb(0 0 0 / 0.15);
-  --shadow-sm: 0 4px 14px rgb(0 0 0 / 0.2);
-  --shadow-md: 0 8px 22px rgb(0 0 0 / 0.25);
-  --shadow-lg: 0 12px 36px rgb(0 0 0 / 0.3);
-  --shadow-xl: 0 18px 55px rgb(0 0 0 / 0.35);
-  --shadow-primary: 0 7px 16px rgb(83 181 232 / 0.2);
-  --shadow-fab: 0 8px 25px rgb(0 0 0 / 0.35);
+  --elevation-xs: 0 2px 8px rgb(0 0 0 / 0.15);
+  --elevation-sm: 0 4px 14px rgb(0 0 0 / 0.2);
+  --elevation-md: 0 8px 22px rgb(0 0 0 / 0.25);
+  --elevation-lg: 0 12px 36px rgb(0 0 0 / 0.3);
+  --elevation-primary: 0 7px 16px rgb(83 181 232 / 0.2);
 }
 
 /* ═══════════════════════════════════════════════════════════════════
    GLOBAL RESETS
    ═══════════════════════════════════════════════════════════════════ */
+/* Resets live in the base layer: outside a layer they would beat every Tailwind
+   utility and undo the font sizes and colors set on buttons and links. */
+@layer base {
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 
@@ -134,7 +169,6 @@ body {
 /* One font rule per language; nested lang attributes (for example admin) override safely. */
 :lang(ar) {
   font-family: var(--font-ar);
-  letter-spacing: normal;
 }
 
 :lang(en) {
@@ -169,12 +203,19 @@ summary:focus-visible {
   color: var(--selection-fg);
 }
 
+/* Hidden for a moment when a saved language differs from the prerendered Arabic. */
+html[data-locale-pending] body { visibility: hidden; }
+}
+
+/* Unlayered on purpose: letter spacing breaks the joins between Arabic letters. */
+:lang(ar) { letter-spacing: normal; }
+
 /* ═══════════════════════════════════════════════════════════════════
    CUSTOM MODERN SCROLLBARS
    ═══════════════════════════════════════════════════════════════════ */
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--border) transparent;
+  scrollbar-color: var(--border-control) transparent;
 }
 
 ::-webkit-scrollbar {
@@ -193,14 +234,15 @@ summary:focus-visible {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--border);
-  border-radius: var(--radius-full);
+  background: var(--border-control);
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--ink-secondary);
 }
 
+@layer components {
 /* ═══════════════════════════════════════════════════════════════════
    LAYOUT CONTAINERS
    ═══════════════════════════════════════════════════════════════════ */
@@ -243,17 +285,32 @@ html[data-theme="dark"] .wordmark-mark {
 /* Button styles */
 .button-primary {
   background: var(--primary);
-  color: #ffffff;
+  color: var(--on-primary);
 }
 
 .button-primary:hover {
-  background: var(--primary-dark);
+  background: var(--primary-hover);
 }
 
 .button-outline {
   background: var(--surface);
   border: 1px solid var(--border-muted);
   color: var(--ink);
+}
+
+.button-whatsapp {
+  background: var(--whatsapp);
+  color: #ffffff;
+}
+
+.button-whatsapp:hover {
+  background: var(--whatsapp-hover);
+}
+
+/* Same colors in both themes, because the text on it is always white. */
+.offer-band {
+  background: linear-gradient(100deg, #0f3350, #125a8b);
+  color: #ffffff;
 }
 
 .button-outline:hover {
@@ -266,7 +323,7 @@ html[data-theme="dark"] .wordmark-mark {
   width: 40px;
   height: 40px;
   border: 1px solid var(--border);
-  color: var(--primary-dark);
+  color: var(--primary);
   background: var(--surface-soft);
 }
 
@@ -292,23 +349,13 @@ html[data-theme="dark"] .wordmark-mark {
   to   { opacity: 1; transform: translateY(0); }
 }
 
-.hero-copy,
-.section-heading,
-.step-card,
-.offer-band,
-.location,
-.faq-preview,
-.page-hero {
-  animation: fade-up 0.5s var(--ease-out) both;
-}
-
 /* Theme view transition */
 ::view-transition-group(root) { animation-duration: 650ms; }
 ::view-transition-old(root),
 ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
 /* Desktop vs Mobile Main Nav */
-@media (max-width: 768px) {
+@media (max-width: 1279px) {
   .main-nav {
     display: none;
     position: absolute;
@@ -317,21 +364,23 @@ html[data-theme="dark"] .wordmark-mark {
     left: 0;
     background: var(--surface);
     padding: 16px 24px;
-    box-shadow: var(--shadow-md);
-    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    box-shadow: var(--elevation-md);
+    border-radius: 0 0 16px 16px;
     flex-direction: column;
-    gap: 8px;
+    gap: 4px;
+    max-height: calc(100dvh - 80px);
+    overflow-y: auto;
   }
   .main-nav.is-open {
     display: flex;
   }
 }
 
-@media (min-width: 769px) {
+@media (min-width: 1280px) {
   .main-nav {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 4px;
   }
 }
 
@@ -396,24 +445,6 @@ html[data-theme="dark"] .wordmark-mark {
   animation: fade-up 0.6s var(--ease-out) both;
 }
 
-.not-found__eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 14px;
-  border: 1px solid var(--border-accent);
-  border-radius: var(--radius-full);
-  background: var(--surface-elevated);
-  color: var(--primary);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-}
-
-.not-found__eyebrow span {
-  color: var(--ink-tertiary);
-}
-
 .not-found__code {
   margin-block: clamp(20px, 4vw, 34px) 0;
   color: var(--primary);
@@ -456,10 +487,10 @@ html[data-theme="dark"] .wordmark-mark {
   margin-block-start: 30px;
   padding: 0 24px;
   border: 1px solid transparent;
-  border-radius: var(--radius-full);
+  border-radius: 9999px;
   background: var(--primary);
-  box-shadow: var(--shadow-primary);
-  color: #fff;
+  box-shadow: var(--elevation-primary);
+  color: var(--on-primary);
   font-size: 0.95rem;
   font-weight: 700;
   transition:
@@ -470,32 +501,12 @@ html[data-theme="dark"] .wordmark-mark {
 
 .not-found__action:hover {
   transform: translateY(-2px);
-  background: var(--primary-dark);
-  box-shadow: var(--shadow-md);
+  background: var(--primary-hover);
+  box-shadow: var(--elevation-md);
 }
 
 .not-found__action:active {
   transform: translateY(0);
-}
-
-.not-found__action-icon {
-  display: grid;
-  width: 28px;
-  height: 28px;
-  place-items: center;
-  border-radius: 50%;
-  background: rgb(255 255 255 / 0.16);
-  font-size: 1.15rem;
-  line-height: 1;
-  transition: transform var(--duration-fast) var(--ease-out);
-}
-
-.not-found__action:hover .not-found__action-icon {
-  transform: translateX(-3px);
-}
-
-:lang(en) .not-found__action:hover .not-found__action-icon {
-  transform: translateX(3px);
 }
 
 @media (max-width: 480px) {
@@ -518,13 +529,13 @@ html[data-theme="dark"] .wordmark-mark {
     animation: none;
   }
 
-  .not-found__action,
-  .not-found__action-icon {
+  .not-found__action {
     transition: none;
   }
 }
 
-/* Shared tooltip: theme-aware, RTL-safe, hover and keyboard-focus support. */
+/* Shared tooltip: theme-aware, for mouse hover and keyboard focus.
+   It is not rendered until needed, so it can never widen the page. */
 .app-tooltip {
   position: relative;
   display: inline-flex;
@@ -535,55 +546,32 @@ html[data-theme="dark"] .wordmark-mark {
 .app-tooltip::after {
   position: absolute;
   z-index: 100;
-  inset-block-end: calc(100% + 9px);
-  inset-inline-start: 50%;
+  bottom: calc(100% + 9px);
+  left: 50%;
+  display: none;
   width: max-content;
-  max-width: min(240px, calc(100vw - 32px));
+  max-width: 200px;
   padding: 7px 10px;
-  border: 1px solid rgb(255 255 255 / 0.08);
+  border: 1px solid rgb(255 255 255 / 0.16);
   border-radius: 9px;
   background: #172b3a;
-  box-shadow: 0 8px 24px rgb(0 0 0 / 0.2);
+  box-shadow: var(--elevation-md);
   color: #fff;
   content: attr(data-tooltip);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1.45;
   text-align: center;
-  white-space: normal;
   pointer-events: none;
-  opacity: 0;
-  visibility: hidden;
-  transform: translate(-50%, 4px);
-  transition: opacity 140ms ease, transform 140ms ease, visibility 140ms;
+  transform: translateX(-50%);
 }
-.app-tooltip::before {
-  position: absolute;
-  z-index: 101;
-  inset-block-end: calc(100% + 3px);
-  inset-inline-start: 50%;
-  width: 7px;
-  height: 7px;
-  background: #172b3a;
-  content: "";
-  pointer-events: none;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateX(-50%) rotate(45deg);
-  transition: opacity 140ms ease, visibility 140ms;
+.app-tooltip[data-side="bottom"]::after {
+  top: calc(100% + 9px);
+  bottom: auto;
 }
-.app-tooltip:hover::before,
-.app-tooltip:hover::after,
-.app-tooltip:focus-within::before,
-.app-tooltip:focus-within::after {
-  opacity: 1;
-  visibility: visible;
+@media (hover: hover) {
+  .app-tooltip:hover::after { display: block; }
 }
-.app-tooltip:hover::after,
-.app-tooltip:focus-within::after {
-  transform: translate(-50%, 0);
-}
-@media (prefers-reduced-motion: reduce) {
-  .app-tooltip::before,
-  .app-tooltip::after { transition: none; }
+.app-tooltip:focus-visible::after,
+.app-tooltip:has(:focus-visible)::after { display: block; }
 }

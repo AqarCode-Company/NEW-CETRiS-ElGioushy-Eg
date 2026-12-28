@@ -31,4 +31,14 @@ export const common = {
   contactCta: "Ask us",
   provisional:
     "Colors are provisional and do not indicate confirmed formula or fragrance differences.",
+  navClose: "Close menu",
+  quickLinks: "Quick links",
+  connect: "Connect with us",
+  connectCopy: "Reach us directly on the official El-Gioushy Detergents channels.",
+  errorTitle: "Something went wrong",
+  errorCopy: "The page did not finish loading. Try again, or go back to the home page.",
+  retry: "Try again",
+  backHome: "Back to home",
+  notFoundTitle: "Page not found",
+  notFoundCopy: "We could not find this page. The link may have changed, or the page is no longer available.",
 } as const;

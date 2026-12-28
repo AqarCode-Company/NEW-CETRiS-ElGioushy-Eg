@@ -8,14 +8,14 @@ const cairo = Cairo({
   subsets: ["arabic", "latin"],
   variable: "--font-cairo",
   display: "swap",
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
 });
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-jakarta",
+  // The first page is Arabic; English visitors fetch this file when it is used.
+  preload: false,
   display: "swap",
-  weight: ["300", "400", "500", "600", "700", "800"],
 });
 
 export const metadata: Metadata = {
@@ -35,7 +35,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script
           dangerouslySetInnerHTML={{
             __html:
-              'try{var r=document.documentElement,t=localStorage.getItem("new-cetris-theme"),l=localStorage.getItem("new-cetris-locale");r.dataset.theme=t==="light"||t==="dark"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(l==="ar"||l==="en"){r.lang=l;r.dir=l==="ar"?"rtl":"ltr"}}catch(e){document.documentElement.dataset.theme="light"}',
+              'try{var r=document.documentElement,t=localStorage.getItem("new-cetris-theme"),l=localStorage.getItem("new-cetris-locale");r.dataset.theme=t==="light"||t==="dark"?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(l==="ar"||l==="en"){r.lang=l;r.dir=l==="ar"?"rtl":"ltr"}if(l==="en"){r.dataset.localePending="";setTimeout(function(){delete r.dataset.localePending},3000)}}catch(e){document.documentElement.dataset.theme="light"}',
           }}
         />
       </head>

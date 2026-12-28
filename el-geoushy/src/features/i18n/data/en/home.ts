@@ -2,7 +2,7 @@ export const home = {
   heroEyebrow: "Everyday home care",
   madeInEgypt: "Made in Egypt",
   variantsEyebrow: "Meet the bottle",
-  variantsTitle: "Four provisional colors",
+  variantsTitle: "Bottle colors",
   usesEyebrow: "Made for everyday use",
   exploreUses: "Explore uses",
   galleryEyebrow: "From our page",
