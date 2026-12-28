@@ -21,7 +21,7 @@ The Arabic product name follows the bottle label. `el-geoushy` and `ElGeoushy` a
 | Directions | Spray, wait 30 seconds, wipe with a dry cloth |
 | Uses | Kitchen, bathroom, ceramic, cars, carpets, upholstery |
 | Variants | Orange, green, purple, white |
-| Offer | Two bottles for EGP 100 |
+| Offer | Two bottles for EGP 100; the brand's offer post adds shipping on top |
 | WhatsApp | 01016264326 (international format `+201016264326`) |
 | Facebook | [CETRiS1.ElGioushy](https://www.facebook.com/CETRiS1.ElGioushy/) |
 | Instagram | [new_cetris](https://www.instagram.com/new_cetris/) |
@@ -33,8 +33,8 @@ Public copy also tells visitors to follow the bottle instructions and to test a 
 
 Do not publish these until the owner confirms them:
 
-- Whether the variants differ in formula or fragrance. The labels show fruit and flowers, but the site's FAQ says that no difference is confirmed.
-- Shipping cost and terms, offer dates, stock, and discount percentages.
+- Whether the variants differ in formula or fragrance. The labels show fruit and flowers, but the site names variants by color only and its FAQ says that no difference is confirmed.
+- Shipping cost, offer dates, stock, and discount percentages.
 - Ingredients, certifications, test results, and health or safety claims.
 - Ratings, review counts, and testimonials.
 - The exact Google Maps listing and its Place ID.
@@ -43,7 +43,7 @@ Do not publish these until the owner confirms them:
 
 - Use only the owner's product images or images published on the brand's official pages. Do not generate or alter bottle artwork.
 - Products named "Cetris" on marketplaces may belong to another brand. Do not use their photos.
-- The bottle originals are in `el-geoushy/public/products/`, and the cutouts used on the site are in `el-geoushy/public/assets/products/`. Images taken from the brand's official pages go in `el-geoushy/public/assets/social/`.
+- The bottle originals are in `el-geoushy/public/products/`, and the cutouts used on the site are in `el-geoushy/public/assets/products/`. Images taken from the brand's official pages go in `el-geoushy/public/assets/social/`, cropped only, and are listed in `src/features/product/data/social-media.ts`. Skip posts that make unconfirmed claims.
 
 ## Google Maps and reviews
 

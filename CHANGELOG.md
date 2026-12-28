@@ -15,6 +15,8 @@ The site and the API share one version. See [docs/RELEASES.md](docs/RELEASES.md)
 - Browser-only demo dashboard at `/admin`.
 - Animated light and dark theme switch.
 - WhatsApp chat widget with prefilled messages.
+- Images from the brand's Facebook page on the home and offers pages, and a new link preview image.
+- Confirmed WhatsApp number and Instagram account.
 - Shared tooltips across the site and dashboard.
 - API: rate limits on the public write endpoints, request size and field limits, and integration tests.
 - `CLAUDE.md`, so Claude Code reads the rules in `AGENTS.md`.
@@ -23,9 +25,18 @@ The site and the API share one version. See [docs/RELEASES.md](docs/RELEASES.md)
 
 - The site moved from TanStack Start and Vite to Next.js, and from a multi-product catalog to one product.
 - Arabic text uses the Cairo font and English text uses Plus Jakarta Sans.
-- The 404 page has a new design.
+- The 404 and error pages have a new design and appear in both languages.
+- Variants are named by color only, because scents are not confirmed.
+- Bottle images are WebP and go through the image optimizer, and fewer font files are loaded.
 - API: the database schema is now managed with EF Core migrations.
 - Documentation rewritten to match the current code, with one document per subject.
+
+### Fixed
+
+- Tailwind color classes had no effect, which left white text on white in the footer and offer banner.
+- Pages scrolled sideways on phones in Arabic.
+- Text contrast was too low in the light and dark themes.
+- The sitemap and robots file pointed to a placeholder domain.
 
 ### Removed
 
