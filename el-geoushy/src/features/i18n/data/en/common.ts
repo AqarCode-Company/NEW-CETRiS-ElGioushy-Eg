@@ -6,7 +6,7 @@ export const common = {
   howTitle: "Three simple steps",
   safety:
     "Always follow the bottle instructions. Test a small hidden area first where appropriate.",
-  offer: "Demo offer",
+  offer: "Current offer",
   offerCopy: "2 bottles for EGP 100",
   findUs: "Find us",
   address: "Zefta, Gharbia, Egypt",
@@ -18,7 +18,7 @@ export const common = {
   faq: "Frequently asked questions",
   facebook: "Follow NEW CETRiS on Facebook",
   whatsappFallback: "WhatsApp number is awaiting verification. Contact us through Facebook.",
-  footerNote: "Displayed offer and variant information is demo data and may be updated.",
+  footerNote: "The offer and colors shown may be updated.",
   usesList: ["Kitchen", "Bathroom", "Ceramic", "Cars", "Carpets", "Upholstery"],
   useSteps: ["Spray as directed on the bottle", "Wait 30 seconds", "Wipe with a dry cloth"],
   navToggle: "Open menu",
