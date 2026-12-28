@@ -20,6 +20,15 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    # These ship with .NET itself, so move their major version together with the
+    # TargetFramework in Directory.Build.props instead of one package at a time.
+    ignore:
+      - dependency-name: "Microsoft.AspNetCore.*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "Microsoft.EntityFrameworkCore*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "Microsoft.Extensions.*"
+        update-types: ["version-update:semver-major"]
     groups:
       backend-minor-patch:
         patterns:
