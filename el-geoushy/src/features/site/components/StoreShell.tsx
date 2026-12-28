@@ -8,13 +8,10 @@ import {
   X,
   ArrowUpLeft,
   Star,
-  Facebook,
   MessageCircle,
   Globe2,
   Moon,
   Sun,
-  Instagram,
-  Twitter,
   Music,
   Pin,
 } from "lucide-react";
@@ -23,6 +20,7 @@ import { translate, translateHome } from "@/features/i18n";
 import { getVerifiedWhatsAppUrl, getWhatsAppChatUrl } from "@/lib/whatsapp";
 import { WhatsAppChat } from "./WhatsAppChat";
 import { Tooltip } from "@/components/ui/Tooltip";
+import { FacebookIcon, InstagramIcon, TwitterIcon } from "@/components/ui/BrandIcons";
 
 const paths = ["/", "/product", "/uses", "/how-to-use", "/offers", "/faq", "/contact"];
 
@@ -210,7 +208,7 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
                     aria-label="Facebook"
                     className="w-10 h-10 rounded-2xl flex items-center justify-center bg-white/10 hover:bg-[#1877F2]/25 text-white hover:text-sky-300 transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
                   >
-                    <Facebook size={18} />
+                    <FacebookIcon size={18} />
                   </a>
                 </Tooltip>
                 )}
@@ -268,7 +266,7 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
                     aria-label="X (Twitter)"
                     className="w-10 h-10 rounded-2xl flex items-center justify-center bg-white/10 hover:bg-white/20 text-white transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
                   >
-                    <Twitter size={18} />
+                    <TwitterIcon size={18} />
                   </a>
                 </Tooltip>
                 )}
@@ -298,7 +296,7 @@ export function StoreShell({ children }: { children: React.ReactNode }) {
                     aria-label="Instagram"
                     className="w-10 h-10 rounded-2xl flex items-center justify-center bg-pink-500/20 hover:bg-pink-500/35 text-pink-300 transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
                   >
-                    <Instagram size={18} />
+                    <InstagramIcon size={18} />
                   </a>
                 </Tooltip>
                 )}
