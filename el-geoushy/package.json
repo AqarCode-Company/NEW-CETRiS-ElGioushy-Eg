@@ -1,7 +1,7 @@
 {
   "name": "new-cetris-web",
   "description": "Arabic-first NEW CETRiS product website and local demo dashboard",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "sideEffects": false,
   "type": "module",
