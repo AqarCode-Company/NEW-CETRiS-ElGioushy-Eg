@@ -18,7 +18,7 @@ The build writes to `.next/`. Hosts that support Next.js, such as Vercel, need o
 ## Before publishing
 
 - [ ] The production domain is set in `src/app/sitemap.ts`, `src/app/robots.ts`, and `metadataBase` in `src/app/layout.tsx` if it is present. The placeholder `new-cetris.example` must not remain.
-- [ ] `public/robots.txt` is deleted. While it exists, it is served instead of `src/app/robots.ts`, and its sitemap address has no domain.
+- [ ] `public/robots.txt` is deleted. It duplicates `src/app/robots.ts`: Vercel serves the TypeScript version, but `pnpm run start` serves the static file, whose sitemap address has no domain.
 - [ ] The WhatsApp button opens the right number.
 - [ ] The offer, contact details, and images match [Content and brand](CONTENT_AND_BRAND.md).
 - [ ] The [checks](DEVELOPMENT.md#checks) pass.
