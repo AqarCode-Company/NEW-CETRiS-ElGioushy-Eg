@@ -23,11 +23,10 @@ jobs:
       - name: Resolve version
         id: ver
         run: |
-          REF="${GITHUB_REF_NAME}"
-          if [[ "$REF" == v* ]]; then
-            VERSION="${REF#v}"
-          else
-            VERSION="$(node -p "require('./el-geoushy/package.json').version")"
+          VERSION="$(node -p "require('./el-geoushy/package.json').version")"
+          if [[ "$GITHUB_REF" == refs/tags/v* && "$GITHUB_REF_NAME" != "v$VERSION" ]]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match version $VERSION in el-geoushy/package.json"
+            exit 1
           fi
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
@@ -35,6 +34,8 @@ jobs:
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
+        with:
+          package_json_file: el-geoushy/package.json
 
       - name: Setup Node
         uses: actions/setup-node@v7
@@ -63,29 +64,32 @@ jobs:
       - name: Package artifacts
         run: |
           mkdir -p dist
-          (cd el-geoushy && zip -r -q "../dist/frontend-${{ steps.ver.outputs.version }}.zip" .output)
+          (cd el-geoushy && zip -r -q "../dist/frontend-${{ steps.ver.outputs.version }}.zip" .next public package.json pnpm-lock.yaml next.config.ts -x ".next/cache/*")
           (cd backend/artifacts && zip -r -q "../../dist/backend-${{ steps.ver.outputs.version }}.zip" backend)
           ls -lh dist/
 
       - name: Extract CHANGELOG section
         id: notes
         run: |
-          VERSION="${{ steps.ver.outputs.version }}"
           python3 << 'PY'
-          import pathlib, os, re, sys
-          version = os.environ.get("VERSION") or "${{ steps.ver.outputs.version }}"
+          import os, pathlib, re, sys
+          version = os.environ["VERSION"]
           text = pathlib.Path("CHANGELOG.md").read_text(encoding="utf-8")
-          # Match ## [x.y.z] - date ... until next ## [
-          pattern = rf"## \[{re.escape(version)}\][^\n]*\n(.*?)(?=\n## \[|\Z)"
-          m = re.search(pattern, text, re.S)
-          body = m.group(1).strip() if m else ""
-          out = pathlib.Path("dist/release-notes.md")
-          if body:
-              out.write_text(f"## What's changed in v{version}\n\n{body}\n", encoding="utf-8")
-              print("Extracted CHANGELOG section for", version)
-          else:
-              out.write_text("", encoding="utf-8")
-              print("No CHANGELOG section for", version, file=sys.stderr)
+          # Heading: ## [x.y.z] - YYYY-MM-DD, optionally followed by " - Release name".
+          # The section runs until the next version heading or the link list.
+          pattern = (
+              rf"^## \[{re.escape(version)}\] - \d{{4}}-\d{{2}}-\d{{2}}(?: - ([^\n]+))?\n"
+              r"(.*?)(?=^## \[|^\[[^\]\n]+\]: |\Z)"
+          )
+          m = re.search(pattern, text, re.S | re.M)
+          if not m or not m.group(2).strip():
+              sys.exit(f"::error::CHANGELOG.md has no section for {version}")
+          name = (m.group(1) or "").strip()
+          title = f"v{version} - {name}" if name else f"v{version}"
+          pathlib.Path("dist/release-notes.md").write_text(m.group(2).strip() + "\n", encoding="utf-8")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"title={title}\n")
+          print("Release title:", title)
           PY
         env:
           VERSION: ${{ steps.ver.outputs.version }}
@@ -101,10 +105,9 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          name: v${{ steps.ver.outputs.version }}
+          name: ${{ steps.notes.outputs.title }}
           tag_name: ${{ github.ref_name }}
           body_path: dist/release-notes.md
-          generate_release_notes: true
           fail_on_unmatched_files: true
           files: |
             dist/frontend-${{ steps.ver.outputs.version }}.zip

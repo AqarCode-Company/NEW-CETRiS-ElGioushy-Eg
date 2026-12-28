@@ -71,7 +71,7 @@ flowchart LR
 | Public site | Working MVP |
 | Admin | Browser-only demo with no authentication |
 | Backend API | Builds and has tests, but is not connected to the site |
-| Releases | Version 0.1.0 is recorded, but no tag is published yet ([details](docs/RELEASES.md)) |
+| Releases | Version 1.0.0 is the first published release ([details](docs/RELEASES.md)) |
 
 ## Contact the brand
 

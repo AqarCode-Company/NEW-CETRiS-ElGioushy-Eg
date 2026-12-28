@@ -9,6 +9,10 @@ The site and the API share one version. See [docs/RELEASES.md](docs/RELEASES.md)
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-28 - أول رشّة (First Spray)
+
+First public release of the NEW CETRiS site.
+
 ### Added
 
 - NEW CETRiS product site on Next.js App Router, in Arabic and English, with home, product, uses, directions, offers, FAQ, and contact pages.
@@ -40,6 +44,8 @@ The site and the API share one version. See [docs/RELEASES.md](docs/RELEASES.md)
 - Pages scrolled sideways on phones in Arabic.
 - Text contrast was too low in the light and dark themes.
 - The sitemap and robots file pointed to a placeholder domain.
+- The release workflow packaged a folder that no longer exists, so no release could be published.
+- Link preview images pointed to `localhost` in builds made outside Vercel.
 
 ### Removed
 
@@ -81,5 +87,6 @@ First versioned release of the El-Geoushy industrial cleaning monorepo.
 - Frontend production build emits Nitro `node-server` output (`.output/server/index.mjs`).
 - Frontend CI pnpm setup (working directory + version).
 
-[Unreleased]: https://github.com/AqarCode-Company/NEW-CETRiS-ElGioushy-Eg/compare/973ebc6...main
+[Unreleased]: https://github.com/AqarCode-Company/NEW-CETRiS-ElGioushy-Eg/compare/v1.0.0...main
+[1.0.0]: https://github.com/AqarCode-Company/NEW-CETRiS-ElGioushy-Eg/compare/973ebc6...v1.0.0
 [0.1.0]: https://github.com/AqarCode-Company/NEW-CETRiS-ElGioushy-Eg/tree/973ebc6
