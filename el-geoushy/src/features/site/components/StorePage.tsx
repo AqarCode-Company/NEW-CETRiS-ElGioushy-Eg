@@ -1,8 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, ViewTransition, type CSSProperties } from "react";
 import {
   ArrowUpLeft,
   Bath,
@@ -20,6 +19,7 @@ import {
   SprayCan,
 } from "lucide-react";
 import { useDemo } from "./DemoProvider";
+import { StoreLink } from "./StoreLink";
 import { MapSection } from "./MapSection";
 import { translate, translateHome, translatePages } from "@/features/i18n";
 import { getWhatsAppChatUrl } from "@/lib/whatsapp";
@@ -28,6 +28,8 @@ import type { Locale, Localized, Variant } from "@/types/site";
 
 type PageKind = "home" | "product" | "uses" | "how-to-use" | "offers" | "faq" | "contact";
 const text = (value: Localized, locale: Locale) => value[locale];
+/** Position in a group, read by motion.css to stagger its items. */
+const order = (i: number) => ({ "--i": i }) as CSSProperties;
 
 const USE_ICONS = [CookingPot, Bath, Grid2x2, Car, BrushCleaning, Sofa];
 
@@ -48,26 +50,31 @@ function ProductVisual({
   locale,
   capacity,
   packageType,
+  swapped,
 }: {
   variant?: Variant;
   locale: Locale;
   capacity: string;
   packageType: string;
+  /** True once the visitor changes the color here, so the bottle does not animate on arrival. */
+  swapped: boolean;
 }) {
   const color = variant?.color ?? "var(--primary)";
   return (
     <div
       className="product-stage relative w-full h-[380px] sm:h-[480px] rounded-3xl p-6"
-      style={{ background: `color-mix(in srgb, ${color} 16%, var(--surface-soft))` }}
+      style={{ backgroundColor: `color-mix(in srgb, ${color} 16%, var(--surface-soft))` }}
     >
-      <div className="relative w-full h-full">
-        <BottleImage
-          src={variant?.imagePath || "/assets/products/cetris-orange.webp"}
-          alt={variant?.altText[locale] || "NEW CETRiS"}
-          sizes="240px"
-          priority
-        />
-      </div>
+      <ViewTransition key={variant?.id} name={`bottle-${variant?.id}`} share="bottle" default="none">
+        <div className={`relative w-full h-full ${swapped ? "bottle-swap" : ""}`}>
+          <BottleImage
+            src={variant?.imagePath || "/assets/products/cetris-orange.webp"}
+            alt={variant?.altText[locale] || "NEW CETRiS"}
+            sizes="240px"
+            priority
+          />
+        </div>
+      </ViewTransition>
       <span className="absolute top-4 end-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface border border-border text-sm font-bold text-ink">
         <Droplets size={16} className="text-primary" aria-hidden="true" /> {capacityLabel(capacity, locale)}
       </span>
@@ -85,24 +92,30 @@ function useVisibleVariants() {
 
 /** Home page: each color opens the product page with that bottle selected. */
 function VariantCards({ locale }: { locale: Locale }) {
+  const { selectVariant } = useDemo();
   return (
     <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
-      {useVisibleVariants().map((v) => (
-        <Link
+      {useVisibleVariants().map((v, i) => (
+        <StoreLink
           key={v.id}
           href={`/product#${v.id}`}
+          onClick={() => selectVariant(v.id)}
           className="group rounded-2xl p-4 sm:p-5 text-center text-ink"
           style={{ background: `color-mix(in srgb, ${v.color} 16%, var(--surface-soft))` }}
         >
           <span className="relative block h-44 sm:h-64 transition-transform duration-300 group-hover:-translate-y-1.5">
-            <BottleImage
-              src={v.imagePath || "/assets/products/product-placeholder.webp"}
-              alt=""
-              sizes="140px"
-            />
+            <ViewTransition name={`bottle-${v.id}`} share="bottle" default="none">
+              <span className="bottle-rise absolute inset-0" style={order(i)}>
+                <BottleImage
+                  src={v.imagePath || "/assets/products/product-placeholder.webp"}
+                  alt=""
+                  sizes="140px"
+                />
+              </span>
+            </ViewTransition>
           </span>
           <span className="block mt-4 text-base font-bold">{v.colorLabel[locale] || v.name}</span>
-        </Link>
+        </StoreLink>
       ))}
     </div>
   );
@@ -153,7 +166,8 @@ function UsesGrid({ locale }: { locale: Locale }) {
         const Icon = USE_ICONS[i] ?? Sparkles;
         return (
           <li
-            className="use-item flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 p-4 sm:p-6 rounded-2xl border border-border bg-surface"
+            className="use-item tile-settle flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 p-4 sm:p-6 rounded-2xl border border-border bg-surface"
+            style={order(i % 2)}
             key={i}
           >
             <span className="grid place-items-center size-11 shrink-0 rounded-2xl bg-surface-tint text-accent-ink">
@@ -172,12 +186,13 @@ function HowSteps({ locale }: { locale: Locale }) {
   const icons = [<Droplets key="drop" size={20} />, <Clock3 key="clock" size={20} />, <Check key="check" size={20} />];
 
   return (
-    <div className="steps-grid grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div className="steps steps-grid grid grid-cols-1 md:grid-cols-3 gap-6">
       {data.content.howTo.map((step, i) => (
         <article
-          className="step-card relative p-6 sm:p-7 rounded-2xl border border-border bg-surface shadow-xs flex flex-col justify-between min-h-[180px]"
+          className="step-card relative overflow-clip p-6 sm:p-7 rounded-2xl border border-border bg-surface shadow-xs flex flex-col justify-between min-h-[180px]"
           key={i}
         >
+          <span className="step-progress" style={order(i)} aria-hidden="true" />
           <div className="flex items-center justify-between">
             <div className="step-icon w-11 h-11 rounded-2xl bg-surface-tint text-primary flex items-center justify-center shadow-xs">
               {icons[i]}
@@ -227,10 +242,10 @@ function OfferBlock({ locale, onOffersPage = false }: { locale: Locale; onOffers
           {translate(locale).contactCta}
         </a>
       ) : (
-        <Link className="button button-light z-10 inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-white text-[#123b5d] font-bold text-sm hover:bg-slate-100 transition-colors duration-200" href="/offers">
+        <StoreLink className="button button-light z-10 inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-white text-[#123b5d] font-bold text-sm hover:bg-slate-100 transition-colors duration-200" href="/offers">
           {translate(locale).seeOffer}
           <ArrowUpLeft size={16} className="ltr:-scale-x-100" />
-        </Link>
+        </StoreLink>
       )}
 
       {/* Decorative background light rings */}
@@ -251,7 +266,7 @@ function SocialGallery({ locale }: { locale: Locale }) {
           <span className="eyebrow text-sm font-bold text-primary block">
             {h.galleryEyebrow}
           </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight mt-1">{h.galleryTitle}</h2>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight mt-1"><span className="wipe wipe-scroll">{h.galleryTitle}</span></h2>
         </div>
         {data.settings.facebook && (
           <a
@@ -267,15 +282,16 @@ function SocialGallery({ locale }: { locale: Locale }) {
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 lg:gap-6">
         {galleryImages.map((image) => (
-          <Image
-            key={image.src}
-            src={image.src}
-            width={image.width}
-            height={image.height}
-            alt={text(image.alt, locale)}
-            sizes="(min-width: 640px) 33vw, 100vw"
-            className="w-full aspect-[4/5] object-cover rounded-2xl"
-          />
+          <div key={image.src} className="overflow-clip rounded-2xl">
+            <Image
+              src={image.src}
+              width={image.width}
+              height={image.height}
+              alt={text(image.alt, locale)}
+              sizes="(min-width: 640px) 38vw, 116vw"
+              className="photo-drift w-full aspect-[4/5] object-cover"
+            />
+          </div>
         ))}
       </div>
     </section>
@@ -292,15 +308,15 @@ function FaqPreview({ locale }: { locale: Locale }) {
       <div className="section-heading flex items-end justify-between gap-4 mb-8">
         <div>
           <span className="eyebrow text-sm font-bold text-primary block">{c.faq}</span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight mt-1">{h.faqHeadline}</h2>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight mt-1"><span className="wipe wipe-scroll">{h.faqHeadline}</span></h2>
         </div>
-        <Link
+        <StoreLink
           className="text-link inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:underline shrink-0"
           href="/faq"
         >
           {c.allFaq}
           <ChevronLeft size={16} className="ltr:-scale-x-100" />
-        </Link>
+        </StoreLink>
       </div>
       <div className="faq-list space-y-3">
         {data.faqs.slice(0, 3).map((item, i) => (
@@ -324,47 +340,75 @@ function FaqPreview({ locale }: { locale: Locale }) {
   );
 }
 
+/** Each route mounts its own StorePage, which is what lets the old page leave and the new one enter. */
 export function StorePage({ kind }: { kind: PageKind }) {
-  const { data, locale } = useDemo();
+  return (
+    <ViewTransition enter="page" exit="page" default="none">
+      <div className="isolate bg-surface">
+        <PageContent kind={kind} />
+      </div>
+    </ViewTransition>
+  );
+}
+
+function PageContent({ kind }: { kind: PageKind }) {
+  const { data, locale, variantId, selectVariant } = useDemo();
   const c = translate(locale);
   const h = translateHome(locale);
   const p = translatePages(locale);
   const isAr = locale === "ar";
 
   const variants = useVisibleVariants();
-  const [variantId, setVariantId] = useState<string>();
+  const [swapped, setSwapped] = useState(false);
   const activeVariant = variants.find((v) => v.id === variantId) ?? variants[0];
   useEffect(() => {
     // Set by the color cards on the home page, for example /product#variant-03.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (kind === "product" && window.location.hash) setVariantId(window.location.hash.slice(1));
-  }, [kind]);
+    if (kind === "product" && window.location.hash) selectVariant(window.location.hash.slice(1));
+  }, [kind, selectVariant]);
+
+  const pickVariant = (id: string) => {
+    setSwapped(true);
+    selectVariant(id);
+  };
 
   if (kind === "home")
     return (
-      <div className="space-y-14 sm:space-y-20">
-        {/* Hero Section */}
-        <section className="hero wrap pt-8 sm:pt-14 pb-6 sm:pb-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <div className="hero-copy lg:col-span-7 space-y-5">
-            <span className="eyebrow inline-flex items-center gap-2 text-sm font-bold text-primary px-3 py-1 rounded-full bg-primary/10 self-start">
-              <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-              {h.heroEyebrow}
-            </span>
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-ink leading-tight tracking-tight">
-              {text(data.content.heroTitle, locale)}
-              <em className="block not-italic text-primary font-bold mt-1 text-[0.88em]">{data.product.name}</em>
+      <>
+        <section className="hero over-photo">
+          <div className="hero-media">
+            <Image src={heroImage.src} alt="" fill sizes="64px" loading="eager" className="hero-backdrop" />
+            <div className="hero-photo">
+              <Image
+                src={heroImage.src}
+                alt={text(heroImage.alt, locale)}
+                fill
+                sizes="(min-width: 1024px) 80vh, (orientation: landscape) 80vh, 60vh"
+                priority
+                className="object-cover"
+              />
+              <span className="hero-fog" aria-hidden="true" />
+            </div>
+            <div className="hero-scrim" />
+          </div>
+          <div className="hero-copy wrap space-y-4 sm:space-y-5">
+            <p className="text-sm sm:text-base font-bold text-accent">{h.heroEyebrow}</p>
+            <h1 className="hero-title font-extrabold tracking-tight">
+              <span className="wipe wipe-load">
+                {text(data.content.heroTitle, locale)}
+                <span className="block text-primary text-[0.88em]">{data.product.name}</span>
+              </span>
             </h1>
-            <p className="hero-lede text-base sm:text-lg text-muted leading-relaxed max-w-xl">
+            <p className="rise text-base sm:text-lg text-muted leading-relaxed">
               {text(data.content.heroSubtitle, locale)}
             </p>
-            <div className="hero-actions flex items-center gap-3 flex-wrap pt-2">
-              <Link
+            <div className="hero-actions rise flex items-center gap-2 sm:gap-3 flex-wrap pt-2" style={order(1)}>
+              <StoreLink
                 href="/product"
-                className="button button-primary inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-bold shadow-sm transition-colors duration-200"
+                className="button button-primary inline-flex items-center gap-2 px-4 sm:px-6 py-3.5 rounded-2xl text-sm font-bold shadow-sm transition-colors duration-200"
               >
                 {c.explore}
                 <ArrowUpLeft size={17} className="ltr:-scale-x-100" />
-              </Link>
+              </StoreLink>
               <a
                 href={getWhatsAppChatUrl(
                   data.settings.whatsappNumber || "+201016264326",
@@ -372,121 +416,108 @@ export function StorePage({ kind }: { kind: PageKind }) {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="button button-outline inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-bold transition-colors duration-200"
+                className="button button-outline inline-flex items-center gap-2 px-4 sm:px-6 py-3.5 rounded-2xl text-sm font-bold transition-colors duration-200"
               >
                 <MessageCircle size={17} className="text-whatsapp-ink" />
                 {c.contactCta}
               </a>
             </div>
-            <div className="hero-caption flex items-center gap-2 text-sm text-muted pt-2">
-              <span className="w-2 h-2 rounded-full bg-accent inline-block" />
-              {c.brandBy}
+          </div>
+        </section>
+
+        <div className="home-sheet space-y-14 sm:space-y-20">
+          {/* Quick Facts Strip */}
+          <section className="quick-facts wrap py-4 sm:py-6">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 lg:gap-6">
+              {data.content.benefits.map((benefit, i) => (
+                <div
+                  key={i}
+                  className="flex items-center gap-3.5 p-4 sm:p-5 rounded-2xl bg-surface-soft"
+                >
+                  <span className="text-accent-ink"><Check size={20} className="check-draw" aria-hidden="true" /></span>
+                  <b className="text-sm font-bold text-ink">{text(benefit, locale)}</b>
+                </div>
+              ))}
             </div>
-          </div>
-          <div className="lg:col-span-5 flex justify-center">
-            <Image
-                src={heroImage.src}
-                width={heroImage.width}
-                height={heroImage.height}
-                alt={text(heroImage.alt, locale)}
-                sizes="(min-width: 1024px) 420px, 100vw"
-                priority
-                className="w-full max-w-[420px] rounded-2xl"
-              />
-          </div>
-        </section>
+          </section>
 
-        {/* Quick Facts Strip */}
-        <section className="quick-facts wrap py-4 sm:py-6">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 lg:gap-6">
-            {data.content.benefits.map((benefit, i) => (
-              <div
-                key={i}
-                className="flex items-center gap-3.5 p-4 sm:p-5 rounded-2xl bg-surface-soft"
-              >
-                <span className="text-accent-ink"><Check size={20} aria-hidden="true" /></span>
-                <b className="text-sm font-bold text-ink">{text(benefit, locale)}</b>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Variants Section */}
-        <section className="section wrap variants-section">
-          <div className="section-heading flex items-end justify-between gap-4 mb-8">
-            <div>
-              <span className="eyebrow text-sm font-bold text-primary block">
-                {h.variantsEyebrow}
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight mt-1">{h.variantsTitle}</h2>
-              <p className="text-sm text-muted mt-1">{c.provisional}</p>
-            </div>
-            <Link
-              href="/product"
-              className="text-link inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:underline shrink-0"
-            >
-              {c.productDetails}
-              <ChevronLeft size={16} className="ltr:-scale-x-100" />
-            </Link>
-          </div>
-          <VariantCards locale={locale} />
-        </section>
-
-        {/* Uses Section */}
-        <section className="section uses-section py-16 sm:py-20 bg-surface-soft/40">
-          <div className="wrap">
+          {/* Variants Section */}
+          <section className="section wrap variants-section">
             <div className="section-heading flex items-end justify-between gap-4 mb-8">
               <div>
                 <span className="eyebrow text-sm font-bold text-primary block">
-                  {h.usesEyebrow}
+                  {h.variantsEyebrow}
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight mt-1">{c.uses}</h2>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight mt-1"><span className="wipe wipe-scroll">{h.variantsTitle}</span></h2>
+                <p className="text-sm text-muted mt-1">{c.provisional}</p>
               </div>
-              <Link
-                href="/uses"
+              <StoreLink
+                href="/product"
                 className="text-link inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:underline shrink-0"
               >
-                {h.exploreUses}
+                {c.productDetails}
                 <ChevronLeft size={16} className="ltr:-scale-x-100" />
-              </Link>
+              </StoreLink>
             </div>
-            <UsesGrid locale={locale} />
-          </div>
-        </section>
+            <VariantCards locale={locale} />
+          </section>
 
-        {/* How to Use Section */}
-        <section className="section wrap how-section">
-          <div className="section-heading mb-8">
-            <span className="eyebrow text-sm font-bold text-primary block">
-              {c.nav[3]}
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight mt-1">{c.howTitle}</h2>
-          </div>
-          <HowSteps locale={locale} />
-          <div className="safety-note text-sm text-muted mt-6 p-4 rounded-2xl bg-surface-tint/60 flex items-center gap-2.5">
-            <span className="w-2 h-2 rounded-full bg-accent shrink-0" />
-            <span>{c.safety}</span>
-          </div>
-        </section>
+          {/* Uses Section */}
+          <section className="section uses-section py-16 sm:py-20 bg-surface-soft/40">
+            <div className="wrap">
+              <div className="section-heading flex items-end justify-between gap-4 mb-8">
+                <div>
+                  <span className="eyebrow text-sm font-bold text-primary block">
+                    {h.usesEyebrow}
+                  </span>
+                  <h2 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight mt-1"><span className="wipe wipe-scroll">{c.uses}</span></h2>
+                </div>
+                <StoreLink
+                  href="/uses"
+                  className="text-link inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:underline shrink-0"
+                >
+                  {h.exploreUses}
+                  <ChevronLeft size={16} className="ltr:-scale-x-100" />
+                </StoreLink>
+              </div>
+              <UsesGrid locale={locale} />
+            </div>
+          </section>
 
-        {/* Images from the brand's Facebook page */}
-        <SocialGallery locale={locale} />
+          {/* How to Use Section */}
+          <section className="section wrap how-section">
+            <div className="section-heading mb-8">
+              <span className="eyebrow text-sm font-bold text-primary block">
+                {c.nav[3]}
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight mt-1"><span className="wipe wipe-scroll">{c.howTitle}</span></h2>
+            </div>
+            <HowSteps locale={locale} />
+            <div className="safety-note text-sm text-muted mt-6 p-4 rounded-2xl bg-surface-tint/60 flex items-center gap-2.5">
+              <span className="w-2 h-2 rounded-full bg-accent shrink-0" />
+              <span>{c.safety}</span>
+            </div>
+          </section>
 
-        {/* Special Offer Band */}
-        <section className="wrap">
-          <OfferBlock locale={locale} />
-        </section>
+          {/* Images from the brand's Facebook page */}
+          <SocialGallery locale={locale} />
 
-        {/* FAQ Preview */}
-        <section className="wrap">
-          <FaqPreview locale={locale} />
-        </section>
+          {/* Special Offer Band */}
+          <section className="wrap">
+            <OfferBlock locale={locale} />
+          </section>
 
-        {/* Location Teaser with generous bottom spacing before footer */}
-        <section className="wrap location-teaser pb-16 sm:pb-24">
-          <MapSection compact />
-        </section>
-      </div>
+          {/* FAQ Preview */}
+          <section className="wrap">
+            <FaqPreview locale={locale} />
+          </section>
+
+          {/* Location Teaser with generous bottom spacing before footer */}
+          <section className="wrap location-teaser pb-16 sm:pb-24">
+            <MapSection compact />
+          </section>
+        </div>
+      </>
     );
 
   if (kind === "contact")
@@ -622,6 +653,7 @@ export function StorePage({ kind }: { kind: PageKind }) {
               locale={locale}
               capacity={data.product.capacity}
               packageType={data.product.packageType[locale]}
+              swapped={swapped}
             />
           </div>
           <div className="lg:col-span-6 space-y-5">
@@ -637,7 +669,7 @@ export function StorePage({ kind }: { kind: PageKind }) {
             </p>
             <div className="space-y-3 pt-2">
               <h3 className="text-sm font-bold text-ink">{p.availableVariants}</h3>
-              <VariantPicker selectedId={activeVariant?.id} onSelect={setVariantId} locale={locale} />
+              <VariantPicker selectedId={activeVariant?.id} onSelect={pickVariant} locale={locale} />
               <p className="provisional-note text-sm text-muted">{c.provisional}</p>
             </div>
             <div className="pt-3 flex items-center gap-3 flex-wrap">
@@ -654,12 +686,12 @@ export function StorePage({ kind }: { kind: PageKind }) {
                 {isAr ? "طلب عبر واتساب" : "Order via WhatsApp"}
                 <ArrowUpLeft size={17} className="ltr:-scale-x-100" />
               </a>
-              <Link
+              <StoreLink
                 className="button button-outline inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-bold transition-colors duration-200"
                 href="/contact"
               >
                 {c.contactCta}
-              </Link>
+              </StoreLink>
             </div>
           </div>
         </div>
@@ -684,8 +716,8 @@ function PageIntro({
       <section className="page-hero wrap py-14 sm:py-20 relative overflow-hidden">
         <div className="max-w-3xl space-y-4">
           <span className="eyebrow text-sm font-bold text-primary block">{eyebrow}</span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight leading-tight">{title}</h1>
-          <p className="text-sm sm:text-base text-muted leading-relaxed">{intro}</p>
+          <h1 className="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight leading-tight"><span className="wipe wipe-load">{title}</span></h1>
+          <p className="rise text-sm sm:text-base text-muted leading-relaxed">{intro}</p>
         </div>
         <span
           className="page-hero-mark absolute top-10 end-10 text-[200px] font-serif font-black text-surface-soft select-none -z-10 pointer-events-none opacity-50"
@@ -694,7 +726,7 @@ function PageIntro({
           C
         </span>
       </section>
-      {children}
+      <div className="rise" style={order(1)}>{children}</div>
     </>
   );
 }

@@ -18,6 +18,7 @@ The site and the API share one version. See [docs/RELEASES.md](docs/RELEASES.md)
 - Images from the brand's Facebook page on the home and offers pages, and a new link preview image.
 - Confirmed WhatsApp number and Instagram account.
 - Shared tooltips across the site and dashboard.
+- Page transitions, scroll-driven section animations, and page entry animations, all in CSS and off for visitors who prefer reduced motion.
 - API: rate limits on the public write endpoints, request size and field limits, and integration tests.
 - `CLAUDE.md`, so Claude Code reads the rules in `AGENTS.md`.
 
@@ -26,6 +27,7 @@ The site and the API share one version. See [docs/RELEASES.md](docs/RELEASES.md)
 - The site moved from TanStack Start and Vite to Next.js, and from a multi-product catalog to one product.
 - Arabic text uses the Cairo font and English text uses Plus Jakarta Sans.
 - The 404 and error pages have a new design and appear in both languages.
+- The home hero uses the brand photo as its background and fits the height of the screen, and the header floats once the page scrolls.
 - Variants are named by color only, because scents are not confirmed.
 - Bottle images are WebP and go through the image optimizer, and fewer font files are loaded.
 - API: the database schema is now managed with EF Core migrations.
