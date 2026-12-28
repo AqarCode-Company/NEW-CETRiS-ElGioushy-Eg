@@ -1,25 +1,35 @@
 # Agent and contributor rules
 
+Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) before changing structure, and [docs/CONTENT_AND_BRAND.md](docs/CONTENT_AND_BRAND.md) before changing any public text or image.
+
 ## Layout
 
-- `el-geoushy/` — the single public frontend, using Next.js App Router, React, TypeScript, and Tailwind CSS.
-- `backend/` — existing ASP.NET Core solution preserved for a future phase. The NEW CETRiS MVP must not connect to or modify it.
-- `docs/` — architecture, setup, brand, deployment, demo data, and future backend documentation.
-- `.github/` — CI and repository templates.
+- `el-geoushy/`: the only frontend. Next.js App Router, React, TypeScript, Tailwind CSS.
+- `backend/`: ASP.NET Core API kept for a later phase. The site must not connect to it, and frontend work must not change it.
+- `docs/`: one document per subject. Update the existing one rather than adding a second.
 
 ## Frontend
 
-- Keep NEW CETRiS product demo data centralized in the typed frontend data seeds/repositories. Keep Arabic and English UI dictionaries split by locale and feature under `src/features/i18n/data/{ar,en}/`.
-- Keep App Router files thin. Product and admin UI belongs under `src/features/`; browser persistence belongs behind client-only repository adapters.
-- `localStorage` and `window` must only be accessed in Client Components or client-only adapters. The admin is a clearly labeled demo and must not imply security or shared persistence.
-- Do not fabricate product facts, product photography, contact details, review counts, Place IDs, or social links. Preserve unverified WhatsApp input and hide unknown Instagram.
-- Use pnpm (pinned in `el-geoushy/package.json`).
+- Use pnpm, at the version pinned in `el-geoushy/package.json`.
+- Keep `src/app/` route files thin. UI belongs in `src/features/`.
+- Keep product data in `src/features/product/data/product.seed.ts`.
+- Keep UI text in `src/features/i18n/data/{ar,en}/`, and change both languages together.
+- Access `localStorage` and `window` only in Client Components or client-only adapters.
+- Use the design tokens in `src/app/globals.css` instead of new hard-coded colors, and check changes in right-to-left layout, dark mode, and at mobile width.
+- Keep `/admin` clearly labeled as a demo. It must not suggest security or shared storage.
 
 ## Backend
 
-- Preserve the current `backend/` tree untouched for frontend-only product work.
-- If a later task explicitly changes backend code, preserve inward dependency direction `Api -> Infrastructure -> Application -> Domain`; persistence is accessed through `IApplicationDbContext` and endpoints stay thin.
+Applies only when a task explicitly asks for backend work.
+
+- Dependencies point inward: `Api -> Infrastructure -> Application -> Domain`.
+- Application code uses `IApplicationDbContext`, never the concrete context.
+- Keep endpoints thin.
+
+## Content
+
+Do not invent product facts, photos, contact details, reviews, ratings, certifications, or Place IDs.
 
 ## Secrets
 
-Never commit secret values. Public frontend build variables are public and must not contain secrets.
+Never commit secret values. Anything prefixed `NEXT_PUBLIC_` is shipped to the browser and is public.

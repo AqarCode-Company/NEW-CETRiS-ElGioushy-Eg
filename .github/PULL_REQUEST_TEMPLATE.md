@@ -10,12 +10,12 @@
 
 ## Verification
 
-- [ ] `pnpm run typecheck` (frontend)
-- [ ] `pnpm run lint` (frontend)
-- [ ] `pnpm run test` (frontend)
-- [ ] `pnpm run build` (frontend)
-- [ ] `dotnet build` (backend)
-- [ ] `dotnet test` (backend)
+<!-- Delete the lines that do not apply. -->
+
+- [ ] Site: `typecheck`, `lint`, `test`, and `build` pass
+- [ ] Site: checked in Arabic and English, light and dark, and at mobile width
+- [ ] API: `dotnet build` and `dotnet test` pass
+- [ ] Documentation and `CHANGELOG.md` updated
 
 ## Notes
 

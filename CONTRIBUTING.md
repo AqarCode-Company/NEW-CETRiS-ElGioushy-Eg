@@ -1,33 +1,12 @@
 # Contributing
 
-## Before you open a pull request
+1. Set up the project with [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+2. Read the rules in [AGENTS.md](AGENTS.md). They apply to people and coding agents alike.
+3. Create a branch from `main` and keep each pull request to one subject.
+4. Run the [checks](docs/DEVELOPMENT.md#checks) for the parts you changed.
+5. Update the matching document, and add user-visible changes to `## [Unreleased]` in [CHANGELOG.md](CHANGELOG.md).
+6. Open the pull request and fill in the template. Include screenshots for visual changes, in Arabic and English.
 
-Frontend:
+Do not commit secrets, database files, or build output, and do not force-push shared branches.
 
-```sh
-cd el-geoushy
-pnpm install --frozen-lockfile
-pnpm run typecheck
-pnpm run lint
-pnpm run test
-pnpm run build
-```
-
-Backend:
-
-```sh
-cd backend
-dotnet restore
-dotnet build --no-restore
-dotnet test --no-build
-```
-
-## Conventions
-
-- Keep frontend changes inside `el-geoushy/` and backend changes inside
-  `backend/`. Cross-cutting docs go in `docs/`.
-- Follow the existing structure. Read [AGENTS.md](AGENTS.md) and
-  [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) first.
-- Never commit secrets, database files, or build output.
-- Update `docs/` and the relevant README when behavior changes.
-- Use clear, focused commits. Do not force-push shared branches.
+Report security problems privately, as described in [SECURITY.md](SECURITY.md).

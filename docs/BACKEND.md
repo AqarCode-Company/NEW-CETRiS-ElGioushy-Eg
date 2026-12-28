@@ -1,90 +1,70 @@
-# Backend — future integration only
+# Backend
 
-> The NEW CETRiS MVP is frontend-only. This page describes the preserved ASP.NET Core project and does not indicate that the public site is connected to it. Backend integration is not implemented in the MVP.
+An ASP.NET Core 9 API with Clean Architecture and SQLite. It is kept for a later phase: the website does not call it, and it is not deployed.
 
-ASP.NET Core 9 solution organized with Clean Architecture. Locally it uses
-SQLite; the persistence layer is isolated so a different provider can replace it
-without touching Domain or Application.
+> [!NOTE]
+> Microsoft ended support for .NET 9 on November 10, 2026. Move to .NET 10 (LTS) before this API goes to production.
 
 ## Projects
 
-| Project | Responsibility | References |
-| --- | --- | --- |
-| `ElGeoushy.Domain` | Entities, invariants, `DomainException` | none |
-| `ElGeoushy.Application` | Use cases, DTOs, `IApplicationDbContext` | Domain |
-| `ElGeoushy.Infrastructure` | EF Core context, configurations, seeding, DI | Application |
-| `ElGeoushy.Api` | Minimal API endpoints, contracts, middleware | Infrastructure |
-| `ElGeoushy.Domain.UnitTests` | Domain invariant tests | Domain |
-| `ElGeoushy.Application.UnitTests` | Handler tests with EF InMemory | Application, Infrastructure |
+Dependencies point inward: `Api -> Infrastructure -> Application -> Domain`.
 
-## Commands
+| Project | Responsibility |
+| --- | --- |
+| `ElGeoushy.Domain` | Entities, business rules, `DomainException` |
+| `ElGeoushy.Application` | Use cases, DTOs, `IApplicationDbContext` |
+| `ElGeoushy.Infrastructure` | EF Core context, configurations, migrations, seeding |
+| `ElGeoushy.Api` | Endpoints, request contracts, error handling, rate limits |
+| `ElGeoushy.Domain.UnitTests` | Business rule tests |
+| `ElGeoushy.Application.UnitTests` | Handler tests with EF Core InMemory |
+| `ElGeoushy.Api.IntegrationTests` | HTTP tests against an in-memory SQLite database |
 
-Run from `backend/`:
-
-```sh
-dotnet restore
-dotnet build
-dotnet test
-dotnet run --project src/ElGeoushy.Api
-```
-
-The API listens on <http://localhost:5080> by default
-(`Properties/launchSettings.json`).
-
-Product creation (`POST /api/products`) is enabled only in Development. Until an
-authenticated admin workflow exists, make production catalog changes through a
-controlled, authorized deployment or database maintenance process.
-
-## Local database
-
-`ApplicationDbContext` uses the `DefaultConnection` string
-(`Data Source=elgeoushy.db` by default). On startup, `DbInitializer` calls
-`MigrateAsync`. A migration creates the schema; the demo catalog is seeded only
-in Development when no categories exist. The local database file is created next
-to the API working directory and is gitignored.
-
-For schema changes:
-
-1. Add a migration from `backend/`:
-   `dotnet ef migrations add <Name> --project src/ElGeoushy.Infrastructure --startup-project src/ElGeoushy.Api`
-2. Review the migration, back up production data, then deploy the migration with
-   the API release. Existing databases created by `EnsureCreated` need a
-   one-time schema adoption plan before deploying this initial migration; do not
-   run it against a non-empty legacy database as if it were empty.
-
-The public write endpoints use in-memory per-IP rate limits: contact accepts 5
-requests per 10 minutes and client error reports accept 30 per minute. Requests
-are capped at 64 KB, with stricter field limits on both endpoints. Multi-instance
-production deployments should also enforce matching limits at the reverse proxy.
-Product creation is Development-only until admin authentication exists.
-
-## Adding a feature
-
-1. **Domain** — add or extend an entity under `src/ElGeoushy.Domain/Entities`.
-   Put invariants in methods (see `Product.EnsureValid`).
-2. **Application** — create `src/ElGeoushy.Application/Features/<Area>/` with a
-   request record and a handler. Depend on `IApplicationDbContext`, never on
-   `ApplicationDbContext`.
-3. **Register** — add the handler to
-   `Application/DependencyInjection.cs`.
-4. **Api** — add a contract record in `Contracts/` if the body is complex, then
-   map the endpoint in `Endpoints/` and call the handler from `Program.cs`.
-5. **Tests** — add unit tests next to the existing suites.
-
-## Error handling
-
-- Domain rule violations throw `DomainException`.
-- `DomainExceptionHandler` maps them to RFC 7807 `400 Bad Request`.
-- Unhandled exceptions flow through `UseExceptionHandler` + `AddProblemDetails`.
-- Client-side runtime errors can be posted to `/api/client-errors`; they are
-  written to the application log.
+Commands to run and check the API are in [Development](DEVELOPMENT.md). Endpoints are in the [API reference](API.md).
 
 ## Configuration
 
-`appsettings.json` keys:
+Settings are in `src/ElGeoushy.Api/appsettings.json`. Environment variables override them.
 
-- `ConnectionStrings:DefaultConnection`
-- `Cors:AllowedOrigins` (array)
+| Setting | Environment variable |
+| --- | --- |
+| `ConnectionStrings:DefaultConnection` | `ConnectionStrings__DefaultConnection` |
+| `Cors:AllowedOrigins` (array) | `Cors__AllowedOrigins__0` |
 
-Override them with environment variables, for example
-`ConnectionStrings__DefaultConnection` and `Cors__AllowedOrigins__0`.
+## Database
+
+On startup, `DbInitializer` applies the EF Core migrations. In Development it also seeds a demo catalog when there are no categories. The default database is `elgeoushy.db`, which Git ignores.
+
+To change the schema, add a migration from `backend/` and review it:
+
+```sh
+dotnet ef migrations add <Name> --project src/ElGeoushy.Infrastructure --startup-project src/ElGeoushy.Api
+```
+
+This needs the `dotnet-ef` tool. Back up production data before deploying a migration. A database created before migrations were introduced needs a one-time adoption plan, because the first migration expects an empty database.
+
+## Adding a feature
+
+1. **Domain:** add the entity and keep its rules in methods, as in `Product.EnsureValid`.
+2. **Application:** add a request record and a handler under `Features/<Area>/`, and register the handler in `DependencyInjection.cs`.
+3. **Api:** add a contract if the request has a body, then map the endpoint in `Endpoints/` and call the mapping from `Program.cs`.
+4. **Tests:** cover the rule, the handler, and the endpoint in the matching test project.
+
+## Connecting the site
+
+This is a proposal; none of it exists yet. The site reads its data through the `SiteRepository` interface, so an HTTP implementation can replace the browser one without changing the UI. The current endpoints describe a multi-product catalog, while the site has one product, so agree on the API design first.
+
+| Proposed endpoint | Purpose |
+| --- | --- |
+| `GET /api/v1/product` | Product, visible variants, and current offer |
+| `GET /api/v1/content/{locale}` | Page text and FAQ in `ar` or `en` |
+| `GET /api/v1/site-settings` | Contact and map settings |
+| `POST /api/v1/inquiries` | Validated, rate-limited inquiries |
+
+## Before production
+
+- [ ] Supported .NET version
+- [ ] Admin login with server-side sessions, roles, CSRF protection, and an audit log
+- [ ] A production database, with backups and reviewed migrations
+- [ ] Media in object storage
+- [ ] Rate limits at the reverse proxy
+- [ ] Secrets in the hosting platform's secret store

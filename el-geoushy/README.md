@@ -1,15 +1,20 @@
-# NEW CETRiS frontend
+# NEW CETRiS website
 
-Arabic-first Next.js App Router frontend and browser-only admin demo for NEW CETRiS. The demo is not a secure or shared admin system and has no backend connection.
+The Next.js App Router frontend. Arabic is the default language, and there is no backend connection.
 
 ```sh
 corepack enable pnpm
 pnpm install
-pnpm dev
+pnpm dev        # http://localhost:3000
 ```
 
-Routes: `/`, `/product`, `/uses`, `/how-to-use`, `/offers`, `/faq`, `/contact`, `/admin`.
+| Script | Purpose |
+| --- | --- |
+| `pnpm dev` | Development server |
+| `pnpm build`, then `pnpm start` | Production build and server |
+| `pnpm typecheck` | TypeScript check |
+| `pnpm lint` | ESLint |
+| `pnpm test` | Unit tests with Vitest |
+| `pnpm format` | Format with Prettier |
 
-Typed seed data lives in `src/features/product/data/product.seed.ts`; bilingual content dictionaries are split into `src/features/i18n/data/ar/` and `src/features/i18n/data/en/`. Browser persistence is accessed through `src/lib/repositories/demo-data.ts` and `DemoProvider`. Admin changes can be cleared with **Reset demo data**.
-
-Product photos, WhatsApp E.164 confirmation, and the verified Google business/review destination are owner follow-ups. See the root `docs/` folder for details.
+Structure, routes, and data flow: [Architecture](../docs/ARCHITECTURE.md). Setup and checks: [Development](../docs/DEVELOPMENT.md).

@@ -40,7 +40,7 @@ body:
     id: environment
     attributes:
       label: Environment
-      description: OS, Node/Bun version, .NET SDK version, browser.
+      description: OS, Node.js version, .NET SDK version, browser.
     validations:
       required: false
   - type: textarea

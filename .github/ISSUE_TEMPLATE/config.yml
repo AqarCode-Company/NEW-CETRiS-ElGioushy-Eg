@@ -1,8 +1,8 @@
-blank_issues_enabled: false
+blank_issues_enabled: true
 contact_links:
   - name: Security report
-    url: https://github.com
+    url: https://github.com/AqarCode-Company/NEW-CETRiS-ElGioushy-Eg/security/policy
     about: Please report vulnerabilities privately as described in SECURITY.md.
   - name: Documentation
-    url: https://github.com
+    url: https://github.com/AqarCode-Company/NEW-CETRiS-ElGioushy-Eg/tree/main/docs
     about: Start with docs/ before opening an issue.

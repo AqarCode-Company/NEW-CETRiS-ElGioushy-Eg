@@ -1,11 +1,52 @@
-# Brand and content facts
+# Content and brand
 
-Current product spelling is **NEW CETRiS**. Arabic product display name: **نيو سيتريس**. Parent endorsement: **El-Gioushy Industrial Detergents** / **الجيوشي للمنظفات الصناعية**. This is a dedicated product site, not a general company catalog.
+The site exists to help buyers get the product. Its measure of success is the number of buyers who open a WhatsApp inquiry each week, so the WhatsApp path must stay easy to find.
 
-Confirmed product facts: multi-purpose cleaner, one-liter trigger spray bottle, and owner-provided use steps of spray, wait 30 seconds, wipe with a dry cloth. Public copy advises visitors to follow bottle instructions and test a small hidden area first where appropriate.
+This is a site for one product, not a catalog of the parent company.
 
-Four color appearances (white, yellow, purple, green) are represented as editable `Variant 01`–`Variant 04`; colors are provisional only. Fragrance and formula differences are not confirmed. Uses mentioned in owner-provided materials are kitchen, bathroom, ceramic, cars, carpets, and upholstery; follow the label for suitability.
+## Names
 
-Current offer demo data is two bottles for EGP 100. The site does not add a discount percentage, shipping conditions, expiry, stock, ingredients, certifications, test results, health claims, or customer testimonials. Product photos are missing; do not replace the placeholder with generated or altered bottle artwork. Add approved original product images under `el-geoushy/public/assets/product/` when supplied.
+| Use | English | Arabic |
+| --- | --- | --- |
+| Product | NEW CETRiS | نيو سيترس |
+| Company | El-Gioushy Industrial Detergents | الجيوشي للمنظفات الصناعية |
 
-The current WhatsApp text is kept exactly as provided: `+0201016264326`. It is unverified and does not generate a `wa.me` link. Confirm the number in E.164 format before enabling it. The primary known product Facebook page is prominent. Instagram is unknown and hidden until the owner supplies a URL.
+The Arabic product name follows the bottle label. `el-geoushy` and `ElGeoushy` are internal folder and project names, not public spellings.
+
+## Confirmed facts
+
+| Fact | Value |
+| --- | --- |
+| Product | Multi-purpose cleaner in a 1-liter trigger spray bottle |
+| Directions | Spray, wait 30 seconds, wipe with a dry cloth |
+| Uses | Kitchen, bathroom, ceramic, cars, carpets, upholstery |
+| Variants | Orange, green, purple, white |
+| Offer | Two bottles for EGP 100 |
+| WhatsApp | 01016264326 (international format `+201016264326`) |
+| Facebook | [CETRiS1.ElGioushy](https://www.facebook.com/CETRiS1.ElGioushy/) |
+| Instagram | [new_cetris](https://www.instagram.com/new_cetris/) |
+| Location | Zefta, Gharbia, Egypt (`30.6227343, 31.2289189`) |
+
+Public copy also tells visitors to follow the bottle instructions and to test a small hidden area first.
+
+## Not confirmed
+
+Do not publish these until the owner confirms them:
+
+- Whether the variants differ in formula or fragrance. The labels show fruit and flowers, but the site's FAQ says that no difference is confirmed.
+- Shipping cost and terms, offer dates, stock, and discount percentages.
+- Ingredients, certifications, test results, and health or safety claims.
+- Ratings, review counts, and testimonials.
+- The exact Google Maps listing and its Place ID.
+
+## Images
+
+- Use only the owner's product images or images published on the brand's official pages. Do not generate or alter bottle artwork.
+- Products named "Cetris" on marketplaces may belong to another brand. Do not use their photos.
+- The bottle originals are in `el-geoushy/public/products/`, and the cutouts used on the site are in `el-geoushy/public/assets/products/`. Images taken from the brand's official pages go in `el-geoushy/public/assets/social/`.
+
+## Google Maps and reviews
+
+The map embed and the directions link use the coordinates above. The listing and review links open a Google Maps search for the company, because the exact listing is not confirmed.
+
+After the owner confirms it, replace `googleMapsListingUrl` and `googleReviewUrl` in `product.seed.ts`. A direct review link has the form `https://search.google.com/local/writereview?placeid=<PLACE_ID>` and needs a verified Place ID.

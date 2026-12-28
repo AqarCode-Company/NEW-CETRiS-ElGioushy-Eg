@@ -5,22 +5,35 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-Versioning rules for this monorepo:
-
-- **MAJOR** — breaking API or storefront contract changes, or a required data migration that is not backward compatible.
-- **MINOR** — new features, endpoints, or UI capabilities that are backward compatible.
-- **PATCH** — bug fixes, dependency patches, docs, and CI-only changes.
-
-Frontend (`el-geoushy/package.json`) and backend (`Directory.Build.props`) share the same release version.
+The site and the API share one version. See [docs/RELEASES.md](docs/RELEASES.md) for the versioning rules.
 
 ## [Unreleased]
 
-### Planned
+### Added
 
-- Protect `POST /api/products` with authentication before public exposure.
-- Replace `EnsureCreated` with EF Core migrations.
-- Wire contact form and catalog to the backend API.
-- Rate limiting on public write endpoints.
+- NEW CETRiS product site on Next.js App Router, in Arabic and English, with home, product, uses, directions, offers, FAQ, and contact pages.
+- Browser-only demo dashboard at `/admin`.
+- Animated light and dark theme switch.
+- WhatsApp chat widget with prefilled messages.
+- Shared tooltips across the site and dashboard.
+- API: rate limits on the public write endpoints, request size and field limits, and integration tests.
+- `CLAUDE.md`, so Claude Code reads the rules in `AGENTS.md`.
+
+### Changed
+
+- The site moved from TanStack Start and Vite to Next.js, and from a multi-product catalog to one product.
+- Arabic text uses the Cairo font and English text uses Plus Jakarta Sans.
+- The 404 page has a new design.
+- API: the database schema is now managed with EF Core migrations.
+- Documentation rewritten to match the current code, with one document per subject.
+
+### Removed
+
+- Documents about the previous Vite site, including its error reporting and `VITE_` variables.
+
+### Security
+
+- API: `POST /api/products` is available only in Development.
 
 ## [0.1.0] - 2026-11-08
 
@@ -54,5 +67,5 @@ First versioned release of the El-Geoushy industrial cleaning monorepo.
 - Frontend production build emits Nitro `node-server` output (`.output/server/index.mjs`).
 - Frontend CI pnpm setup (working directory + version).
 
-[Unreleased]: https://github.com/RealEstate-Global/El-Geoushy-Industrial-Cleaning-Eg/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/RealEstate-Global/El-Geoushy-Industrial-Cleaning-Eg/releases/tag/v0.1.0
+[Unreleased]: https://github.com/AqarCode-Company/NEW-CETRiS-ElGioushy-Eg/compare/973ebc6...main
+[0.1.0]: https://github.com/AqarCode-Company/NEW-CETRiS-ElGioushy-Eg/tree/973ebc6
